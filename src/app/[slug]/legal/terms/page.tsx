@@ -122,11 +122,20 @@ function content(b: Biz, he: boolean): { title: string; updated: string; section
           "המארח רשאי לבקש פיקדון לביטחון. אם נדרש פיקדון, הסכום ואופן התשלום יימסרו לאורח לפני התשלום.",
           "הפיקדון יוחזר בתוך 14 ימים מהיציאה, בניכוי עלות נזק או חוסר שנגרמו בשהייה ושתועדו ונמסרו לאורח.",
         ] },
-        { h: "אחריות", p: [
-          "האורח אחראי לנזק שנגרם לנכס ולתכולתו במהלך השהייה, על ידו או על ידי מי מאורחיו.",
-          "איננו אחראים לאובדן, גניבה או נזק לחפצים אישיים של האורחים, ולא לנזק ישיר או עקיף שנגרם משימוש בנכס שלא בהתאם לכללי הבית.",
-          "איננו אחראים לתקלה או לעיכוב שנגרמו מכוח עליון או מגורם חיצוני שאינו בשליטתנו (כגון הפסקת חשמל, מים או אינטרנט מצד ספק).",
+        { h: "אחריות בית העסק והגבלת אחריות", p: [
+          "בית העסק מתחייב לספק את יחידת האירוח כפי שתוארה באתר, נקייה ותקינה, בתאריכים שאושרו. אם היחידה אינה זמינה מסיבה התלויה בנו, יוצע לאורח מקום חלופי שווה ערך או החזר כספי מלא.",
+          "אם במהלך השהייה מתגלה תקלה שאיננו מצליחים לתקן והיא הופכת את היחידה לבלתי ראויה לשימוש, יוחזר לאורח התשלום על הלילות שנפגעו.",
+          "בית העסק ו/או מי מטעמו לא יהיו אחראים לנזק ישיר או עקיף שייגרם לאורח או למי מאורחיו כתוצאה משימוש בנכס, בתכולתו או במתקניו, אלא אם הנזק נגרם עקב רשלנות של בית העסק או מי מטעמו.",
+          "בכל מקרה, ככל שהדין מתיר זאת, האחריות הכוללת של בית העסק בקשר להזמנה מוגבלת לסכום ששולם עבור אותה הזמנה.",
+          "בית העסק אינו אחראי לאובדן, גניבה או נזק לחפצים אישיים של האורחים.",
+          "בית העסק אינו אחראי לתקלה או לעיכוב שנגרמו מכוח עליון או מגורם חיצוני שאינו בשליטתו (כגון הפסקת חשמל, מים או אינטרנט מצד ספק). במקרה כזה נפעל לתיקון בהקדם האפשרי.",
+          "המזמין אחראי למסור פרטים נכונים (שמות, תאריכים ומספר אורחים). בית העסק אינו אחראי לבעיה שנגרמה מפרטים שגויים שנמסרו לו.",
           "אין באמור כדי לגרוע מזכויות האורח לפי כל דין.",
+        ] },
+        { h: "אחריות האורח", p: [
+          "האורח אחראי לנזק שנגרם לנכס ולתכולתו במהלך השהייה, על ידו או על ידי מי מאורחיו.",
+          "האורח אחראי לשימוש בטוח בנכס בהתאם לכללי הבית, ולהשגחה על ילדים.",
+          `על האורח לעדכן אותנו בהקדם האפשרי על כל נזק, תקלה או מפגע בטיחותי אפשרי בנכס${phone ? `, בטלפון או בוואטסאפ ${phone}` : ""}.`,
         ] },
         { h: "פרטיות", p: [
           <>פרטים אישיים שנמסרים בהזמנה משמשים רק לטיפול בהזמנה. ראו את <Link href={privacyHref} style={linkStyle}>הודעת הפרטיות</Link>.</>,
@@ -197,11 +206,20 @@ function content(b: Biz, he: boolean): { title: string; updated: string; section
         "The host may ask for a security deposit. If one is required, the amount and how to pay it are given to the guest before payment.",
         "The deposit is returned within 14 days of check-out, less the cost of any damage or missing items from the stay that were documented and shared with the guest.",
       ] },
-      { h: "Liability", p: [
-        "The guest is responsible for damage to the property and its contents caused during the stay by the guest or anyone in their party.",
-        "We are not responsible for loss, theft or damage to guests' personal belongings, or for direct or indirect damage caused by using the property against the house rules.",
-        "We are not responsible for faults or delays caused by force majeure or by outside providers beyond our control (such as power, water or internet outages).",
+      { h: "Our liability and its limits", p: [
+        "We provide the unit as described on this site, clean and in working order, for the confirmed dates. If the unit is not available for a reason on our side, we offer an equivalent place or a full refund.",
+        "If a fault during the stay that we cannot fix makes the unit unusable, we refund the affected nights.",
+        `${name} and anyone acting on its behalf are not liable for direct or indirect damage caused to a guest or anyone in their party as a result of using the property, its contents or facilities, unless the damage was caused by our negligence.`,
+        "In any case, as far as the law allows, our total liability for a booking is limited to the amount paid for that booking.",
+        "We are not responsible for loss, theft or damage to guests' personal belongings.",
+        "We are not responsible for faults or delays caused by force majeure or by outside providers beyond our control (such as power, water or internet outages). If this happens, we work to fix it as soon as possible.",
+        "The person booking is responsible for giving correct details (names, dates and number of guests). We are not responsible for problems caused by wrong details.",
         "Nothing in these terms limits a guest's rights under Israeli law.",
+      ] },
+      { h: "Guest's liability", p: [
+        "The guest is responsible for damage to the property and its contents caused during the stay by the guest or anyone in their party.",
+        "The guest is responsible for using the property safely, following the house rules, and for supervising children.",
+        `The guest must tell us as soon as possible about any damage, fault or possible safety hazard in the property${phone ? `, by phone or WhatsApp ${phone}` : ""}.`,
       ] },
       { h: "Privacy", p: [
         <>Personal details given when booking are used only to handle the booking. See the <Link href={privacyHref} style={linkStyle}>privacy notice</Link>.</>,
