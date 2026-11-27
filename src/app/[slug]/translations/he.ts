@@ -128,4 +128,21 @@ export const he = {
     gallery: "תמונות",
     minStay: "שהייה מינימלית",
   },
+  // Showcase layout (stay businesses whose brand copy pack opts in).
+  showcase: {
+    from: "החל מ-",
+    unitsSummary: (units: number, guests: number) => `${units} דירות · עד ${guests} אורחים בכל אחת`,
+    showAll: (n: number) => `לכל ${n} התמונות`,
+    openPhoto: (i: number, n: number) => `פתיחת תמונה ${i} מתוך ${n}`,
+    navPlaces: "דירות",
+    navPhotos: "תמונות",
+    apartment: "דירה",
+    dates: "תאריכים",
+    addDate: "הוספת תאריך",
+    select: "בחירה",
+    selected: "נבחרה",
+    waLead: "יש שאלות?",
+    waCta: "כתבו למארח בוואטסאפ",
+    hostTitle: "המארח שלכם",
+  },
 };

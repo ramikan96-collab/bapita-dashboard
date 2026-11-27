@@ -128,4 +128,21 @@ export const en = {
     gallery: "Photos",
     minStay: "Minimum stay",
   },
+  // Showcase layout (stay businesses whose brand copy pack opts in).
+  showcase: {
+    from: "from",
+    unitsSummary: (units: number, guests: number) => `${units} apartments · up to ${guests} guests each`,
+    showAll: (n: number) => `Show all ${n} photos`,
+    openPhoto: (i: number, n: number) => `Open photo ${i} of ${n}`,
+    navPlaces: "Apartments",
+    navPhotos: "Photos",
+    apartment: "Apartment",
+    dates: "Dates",
+    addDate: "Add date",
+    select: "Select",
+    selected: "Selected",
+    waLead: "Questions first?",
+    waCta: "WhatsApp the host",
+    hostTitle: "Your host",
+  },
 };

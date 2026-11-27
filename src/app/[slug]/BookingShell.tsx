@@ -9,6 +9,8 @@ import { track } from "@/lib/analytics/track";
 import { ClassicPage } from "./themes/classic/ClassicPage";
 import { CleanPage }   from "./themes/clean/CleanPage";
 import { DarkPage }    from "./themes/dark/DarkPage";
+import { StayShowcasePage } from "./themes/dark/StayShowcasePage";
+import { isStay } from "@/lib/stay";
 import { DemoThemeSwitcher } from "./_shared/DemoThemeSwitcher";
 import { ShimiAzutHairstudioPage } from "./customs/shimi-azut-hairstudio";
 
@@ -62,7 +64,11 @@ export default function BookingShell({ business, services, pages, copy }: Props)
         <DemoThemeSwitcher active={previewTheme} onSwitch={setPreviewTheme} />
       )}
       {theme === "clean" && <CleanPage business={business} services={services} pages={pages} />}
-      {theme === "dark"  && <DarkPage  business={business} services={services} pages={pages} copy={copy} />}
+      {/* A stay business whose brand copy pack opts in gets the showcase layout;
+          every other dark page renders exactly as before. */}
+      {theme === "dark" && (copy?.showcase && isStay(business)
+        ? <StayShowcasePage business={business} services={services} pages={pages} copy={copy} showcase={copy.showcase} />
+        : <DarkPage business={business} services={services} pages={pages} copy={copy} />)}
       {(theme === "classic" || !["clean","dark"].includes(theme)) && (
         <ClassicPage business={business} services={services} pages={pages} />
       )}

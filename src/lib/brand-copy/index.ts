@@ -38,6 +38,28 @@ export interface UnitCopy {
   intro: string;
 }
 
+/** Line icons a showcase highlight can carry (see _shared/LineIcon). */
+export type ShowcaseIcon = "parking" | "wifi" | "pets" | "washer" | "clock" | "key";
+
+/**
+ * Opt-in "showcase" layout for a stay business on the dark theme: photo grid at
+ * the top, a sticky booking box beside the content on desktop, one booking bar
+ * on phones. A pack without this keeps the regular dark page.
+ */
+export interface ShowcaseCopy {
+  /** Brand name for the phone header, where the full name does not fit. */
+  shortName: string;
+  /** Logo files in /public, background removed: the mark alone and the full lockup. */
+  logo: { mark: string; full: string };
+  /**
+   * Photos for the top grid, in order, by the same keys as `alts`. A key whose
+   * photo is gone is skipped and the grid is topped up from the unit galleries.
+   */
+  mosaic: string[];
+  /** The short facts row under the intro. */
+  highlights: { icon: ShowcaseIcon; label: Record<CopyLang, string> }[];
+}
+
 export interface BrandCopy {
   /** Brand name in both languages: header, H1 area, title suffix, JSON-LD, og:site_name. */
   name: string;
@@ -56,6 +78,14 @@ export interface BrandCopy {
    * extension: "1790000109112-afe526d7-1.jpg" is "afe526d7-1".
    */
   alts: Record<string, Record<CopyLang, string>>;
+  /** Present = the business renders the showcase layout (stay businesses only). */
+  showcase?: ShowcaseCopy;
+}
+
+/** True when a storage URL's file name is `key` or ends with "-<key>" (same rule as photoAlt). */
+export function photoMatchesKey(src: string, key: string): boolean {
+  const base = src.split("?")[0].split("/").pop()?.replace(/\.[a-z0-9]+$/i, "") ?? "";
+  return !!base && (base === key || base.endsWith(`-${key}`));
 }
 
 /**

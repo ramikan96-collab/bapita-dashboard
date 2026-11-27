@@ -187,4 +187,25 @@ export const goodLivingHerzeliya: BrandCopy = {
     "32fb63be-2": { en: "Kitchen with fridge, counter and folding chairs", he: "מטבח עם מקרר, משטח עבודה וכיסאות מתקפלים" },
     "1791580157784-6": { en: "Sofa opened into a bed for a third guest", he: "הספה פתוחה למיטה לאורח שלישי" },
   },
+
+  // Layout Rami approved on the 2026-11-28 mockup. The highlight labels restate
+  // facts already in the approved copy above (FAQ, intro); Debby to review wording.
+  showcase: {
+    shortName: "Good Living",
+    logo: {
+      mark: "/brands/good-living-herzeliya/logo-mark.png",
+      full: "/brands/good-living-herzeliya/logo.png",
+    },
+    // Big Kasa living room, Big Kasa garden dining, Small Kasa bed, Small Kasa
+    // terrace, Quiet Studio living area.
+    mosaic: ["afe526d7-1", "afe526d7-10", "d1dd2970-1", "d1dd2970-3", "1791580157784-3"],
+    highlights: [
+      { icon: "parking", label: { en: "Free parking", he: "חניה חינם" } },
+      { icon: "wifi", label: { en: "Wi-Fi", he: "וויפיי" } },
+      { icon: "pets", label: { en: "Pets welcome", he: "בעלי חיים מוזמנים" } },
+      { icon: "washer", label: { en: "Washing machine", he: "מכונת כביסה" } },
+      { icon: "clock", label: { en: "Check-in from 15:00/16:00", he: "כניסה מ-15:00/16:00" } },
+      { icon: "key", label: { en: "Book direct with the host", he: "הזמנה ישירה מול המארח" } },
+    ],
+  },
 };
