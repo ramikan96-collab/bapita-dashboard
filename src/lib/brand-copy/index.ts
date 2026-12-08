@@ -63,6 +63,8 @@ export interface ShowcaseCopy {
 export interface BrandCopy {
   /** Brand name in both languages: header, H1 area, title suffix, JSON-LD, og:site_name. */
   name: string;
+  /** Other names the business goes by. JSON-LD `alternateName` only, never shown. */
+  alternateNames?: string[];
   /** Date this copy last changed. Feeds sitemap lastmod. */
   updated: string;
   /**

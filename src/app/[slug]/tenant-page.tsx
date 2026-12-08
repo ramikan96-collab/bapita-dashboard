@@ -266,6 +266,7 @@ export async function renderTenantPage(slug: string, urlLang?: "he") {
     "@type": isStayBusiness ? ["LodgingBusiness"] : ["HairSalon", "BarberShop"],
     name: b.name,
     ...(b.name_he && { alternateName: b.name_he }),
+    ...(copy?.alternateNames && { alternateName: copy.alternateNames }),
     url: pageUrl,
     ...(copy && { inLanguage: lang }),
     ...(description && { description }),

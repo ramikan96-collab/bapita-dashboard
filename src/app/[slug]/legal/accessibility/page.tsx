@@ -44,7 +44,7 @@ function content(b: LegalBiz, he: boolean): { title: string; updated: string; ba
   if (he) {
     return {
       title: `הצהרת נגישות — ${name}`,
-      updated: gl ? "ההצהרה עודכנה: 13 בנובמבר 2026" : "ההצהרה עודכנה: נובמבר 2026",
+      updated: gl ? "ההצהרה עודכנה: 8 בדצמבר 2026" : "ההצהרה עודכנה: נובמבר 2026",
       back: "חזרה לעמוד",
       other: "English",
       sections: [
@@ -66,7 +66,7 @@ function content(b: LegalBiz, he: boolean): { title: string; updated: string; ba
           "תכנים שמעלה בעל העסק, כגון תמונות, עשויים להיות חסרים תיאור טקסטואלי.",
         ] },
         ...(gl ? [{ h: "הדירות", p: [
-          "אף אחת משלוש הדירות אינה מותאמת לכיסאות גלגלים. אם צריך עזרה בנגישות או יש שאלה לפני ההזמנה, פנו אלינו ונפרט בדיוק מה מחכה לכם.",
+          "Small Kasa נגישה לכיסא גלגלים. Big Kasa והסטודיו הפרטי אינם מותאמים לכיסאות גלגלים. אם צריך עזרה בנגישות או יש שאלה לפני ההזמנה, פנו אלינו ונפרט בדיוק מה מחכה לכם.",
         ] }] : []),
         { h: "יצירת קשר בנושא נגישות", p: [
           "נתקלתם בבעיית נגישות, או שאתם זקוקים לעזרה בהזמנה? פנו אלינו ונעשה כמיטב יכולתנו לעזור.",
@@ -77,7 +77,7 @@ function content(b: LegalBiz, he: boolean): { title: string; updated: string; ba
   }
   return {
     title: `Accessibility statement — ${name}`,
-    updated: gl ? "Statement updated: 13 November 2026" : "Statement updated: November 2026",
+    updated: gl ? "Statement updated: 8 December 2026" : "Statement updated: November 2026",
     back: "Back to the page",
     other: "עברית",
     sections: [
@@ -99,7 +99,7 @@ function content(b: LegalBiz, he: boolean): { title: string; updated: string; ba
         "Content added by the business owner, such as photos, may lack a text alternative.",
       ] },
       ...(gl ? [{ h: "The apartments", p: [
-        "None of the three apartments is adapted for wheelchair users. If you need help with access or have a question before booking, contact us and we'll tell you exactly what to expect.",
+        "Small Kasa is wheelchair accessible. Big Kasa and Private Studio are not adapted for wheelchair users. If you need help with access or have a question before booking, contact us and we'll tell you exactly what to expect.",
       ] }] : []),
       { h: "Accessibility contact", p: [
         "If you run into an accessibility barrier, or need help making a booking, contact us and we will do our best to help.",

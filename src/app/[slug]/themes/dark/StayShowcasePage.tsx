@@ -191,7 +191,7 @@ export function StayShowcasePage({ business, services, pages, copy, showcase }: 
         <header className="sc-header">
           <a href="#top" className="sc-brand" aria-label={displayName}>
             <span className="sc-badge">
-              <Image src={showcase.logo.mark} alt="" width={40} height={38} />
+              <Image src={showcase.logo.mark} alt={displayName} width={40} height={38} />
             </span>
             {/* Latin brand name on the Hebrew page too: dir="auto" keeps it reading left to right. */}
             <span dir="auto" className="sc-name sc-name-full" style={{ fontFamily: headingFont }}>{displayName}</span>

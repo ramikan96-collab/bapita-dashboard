@@ -15,6 +15,8 @@ const base = (args.find((a) => !a.startsWith('--')) || 'https://book.bapita.com'
 const PROD = 'https://book.bapita.com'
 const SLUG = 'good-living-herzeliya'
 const BRAND = 'Good Living Herzliya'
+// The Google Maps name. JSON-LD only.
+const ALT_NAMES = ['Good Living Herzliya Apartments', 'Good Living, Herzliya Apartments']
 const HERO_FILE = 'afe526d7-3.jpg'
 const UNITS = ['', 'big-kasa', 'small-kasa', 'private-studio']
 
@@ -105,8 +107,8 @@ function checkPage({ lang, unit, path }, res, h) {
   }
   if (!ld.length) fail('ld', 'no JSON-LD')
   const types = (j) => [].concat(j['@type'])
-  if (JSON.stringify(ld).includes('"alternateName"')) fail('ld', 'alternateName present')
   for (const j of ld) {
+    if (j.alternateName && String(j.alternateName) !== String(ALT_NAMES)) fail('ld', `alternateName "${j.alternateName}"`)
     const r8 = j.aggregateRating
     if (r8 && !(Number(r8.reviewCount ?? r8.ratingCount) > 0 && r8.ratingValue))
       fail('ld', `aggregateRating without a real count: ${JSON.stringify(r8)}`)
@@ -115,6 +117,7 @@ function checkPage({ lang, unit, path }, res, h) {
   if (!unit) {
     const biz = ld.find((j) => types(j).includes('LodgingBusiness'))
     if (!biz || biz.name !== BRAND) fail('ld', `LodgingBusiness name "${biz?.name}"`)
+    if (String(biz?.alternateName) !== String(ALT_NAMES)) fail('ld', `LodgingBusiness alternateName "${biz?.alternateName}"`)
     const faq = ld.find((j) => types(j).includes('FAQPage'))
     if (!faq?.mainEntity?.length) fail('ld', 'no FAQPage')
     for (const q of faq?.mainEntity ?? []) {
