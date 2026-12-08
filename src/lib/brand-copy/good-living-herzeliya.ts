@@ -2,34 +2,36 @@ import type { BrandCopy } from "./index";
 
 // Verbatim from agent-team/agents/debby/content/decisions/2026-10-10-good-living-seo-copy.md
 // (sections 1, 2 and 4), approved by Rami 2026-10-10. Debby owns the words.
+// 2026-12-08 (Debby's brief): Quiet Studio renamed to Private Studio, 29 m²
+// dropped, synagogue added to the location paragraph.
 export const goodLivingHerzeliya: BrandCopy = {
   name: "Good Living Herzliya",
-  updated: "2026-10-10",
+  updated: "2026-12-08",
   googleRatingOnly: true,
 
   home: {
     en: {
       title: "Apartments in Herzliya, Israel | Good Living Herzliya",
       description:
-        "Short-term rental apartments in Herzliya, Israel: a 2-bedroom with a garden, a studio with a terrace and a quiet studio. Free parking, pets welcome.",
+        "Short-term rental apartments in Herzliya, Israel: a 2-bedroom with a garden, a studio with a terrace and a private studio. Free parking, pets welcome.",
       h1: "Three holiday apartments in Herzliya",
       intro:
-        "Three private short-term rental apartments on HaRav Kook Street in Herzliya, from one night to a longer stay. Choose a two-bedroom with its own garden, a studio with a terrace or a quiet studio with a private entrance. Each one sleeps up to 3, with Wi-Fi and free parking. Pets are welcome in all three.",
+        "Three private short-term rental apartments on HaRav Kook Street in Herzliya, from one night to a longer stay. Choose a two-bedroom with its own garden, a studio with a terrace or a private studio with its own entrance. Each one sleeps up to 3, with Wi-Fi and free parking. Pets are welcome in all three.",
       about:
         "Good for a couple, a family of three or a longer work stay. You book directly with the host and can message us on WhatsApp before and during your stay.",
       location:
-        "The apartments are at HaRav Kook St 81, Herzliya. Herzliya train station is a 21-minute walk (1.5 km) with direct trains to Tel Aviv. The marina and the Herzliya Pituach business district are about 4 km away. The beach is about 10 minutes by car. Tel Aviv is about 13 km south and Ben Gurion Airport about 35 km.",
+        "The apartments are at HaRav Kook St 81, Herzliya. HaRav Kook Synagogue is a 2-minute walk. Herzliya train station is a 21-minute walk (1.5 km) with direct trains to Tel Aviv. The marina and the Herzliya Pituach business district are about 4 km away. The beach is about 10 minutes by car. Tel Aviv is about 13 km south and Ben Gurion Airport about 35 km.",
       faq: [
         { q: "How many guests can stay?", a: "Up to 3 in each apartment." },
         { q: "Is parking free?", a: "Yes, at all three apartments. Small Kasa's spot is right at the door. Reserve it when you book." },
         {
           q: "What are the check-in and check-out times?",
-          a: "Check-in is from 16:00 at Big Kasa and Small Kasa. Quiet Studio opens at 15:00. Check-out is by 11:00 at all three.",
+          a: "Check-in is from 16:00 at Big Kasa and Small Kasa. Private Studio opens at 15:00. Check-out is by 11:00 at all three.",
         },
         { q: "Can I bring my dog?", a: "Yes. Pets are welcome in all three apartments." },
         {
           q: "Is there a shelter?",
-          a: "Yes. Big Kasa has a shelter nearby. Small Kasa has a shared shelter a few steps from the door. Quiet Studio is also the building's shared shelter. Neighbours may come in during a siren.",
+          a: "Yes. Big Kasa has a shelter nearby. Small Kasa has a shared shelter a few steps from the door. Private Studio is also the building's shared shelter. Neighbours may come in during a siren.",
         },
         { q: "How far is Tel Aviv?", a: "About 13 km by car. Herzliya train station is a 21-minute walk with direct trains to Tel Aviv." },
         { q: "Is there a washing machine?", a: "All three apartments have one. Small Kasa also has a dryer." },
@@ -39,22 +41,22 @@ export const goodLivingHerzeliya: BrandCopy = {
     he: {
       title: "דירות לטווח קצר בהרצליה | Good Living Herzliya",
       description:
-        "שלוש דירות נופש פרטיות בהרצליה להשכרה יומית או לשהייה ארוכה: דירה עם שני חדרי שינה וגינה, סטודיו עם מרפסת וסטודיו שקט. חניה חינם.",
+        "שלוש דירות נופש פרטיות בהרצליה להשכרה יומית או לשהייה ארוכה: דירה עם שני חדרי שינה וגינה, סטודיו עם מרפסת וסטודיו פרטי. חניה חינם.",
       h1: "שלוש דירות נופש בהרצליה",
       intro:
-        "שלוש דירות פרטיות להשכרה יומית ברחוב הרב קוק בהרצליה, ללילה אחד או לשהייה ארוכה יותר. אפשר לבחור דירה עם שני חדרי שינה וגינה פרטית, סטודיו עם מרפסת או סטודיו שקט עם כניסה נפרדת. בכל אחת יש וויפיי, חניה חינם ומקום לעד 3 אורחים. בעלי חיים מוזמנים בכל הדירות.",
+        "שלוש דירות פרטיות להשכרה יומית ברחוב הרב קוק בהרצליה, ללילה אחד או לשהייה ארוכה יותר. אפשר לבחור דירה עם שני חדרי שינה וגינה פרטית, סטודיו עם מרפסת או סטודיו פרטי עם כניסה נפרדת. בכל אחת יש וויפיי, חניה חינם ומקום לעד 3 אורחים. בעלי חיים מוזמנים בכל הדירות.",
       about:
         "מתאים לזוג, למשפחה של שלושה או לשהייה ארוכה בגלל עבודה. ההזמנה ישירות מול המארח ואפשר לכתוב לנו בוואטסאפ לפני ההגעה ובמהלך השהייה.",
       location:
-        'הדירות נמצאות ברחוב הרב קוק 81 בהרצליה. תחנת הרכבת הרצליה במרחק 21 דקות הליכה (1.5 ק"מ) ויש ממנה רכבות ישירות לתל אביב. המרינה ואזור התעשייה הרצליה פיתוח במרחק של כ-4 ק"מ. הים במרחק של כ-10 דקות נסיעה. תל אביב כ-13 ק"מ דרומה ונתב"ג כ-35 ק"מ.',
+        'הדירות נמצאות ברחוב הרב קוק 81 בהרצליה. בית הכנסת הרב קוק במרחק 2 דקות הליכה. תחנת הרכבת הרצליה במרחק 21 דקות הליכה (1.5 ק"מ) ויש ממנה רכבות ישירות לתל אביב. המרינה ואזור התעשייה הרצליה פיתוח במרחק של כ-4 ק"מ. הים במרחק של כ-10 דקות נסיעה. תל אביב כ-13 ק"מ דרומה ונתב"ג כ-35 ק"מ.',
       faq: [
         { q: "כמה אורחים אפשר בכל דירה?", a: "עד 3 אורחים בכל אחת מהדירות." },
         { q: "יש חניה?", a: "כן, בכל שלוש הדירות יש חניה חינם. ב-Small Kasa החניה צמודה לדלת וצריך לשריין אותה בזמן ההזמנה." },
-        { q: "מתי הכניסה והיציאה?", a: "כניסה מ-16:00 ב-Big Kasa וב-Small Kasa. ב-Quiet Studio הכניסה מ-15:00. יציאה עד 11:00 בכל הדירות." },
+        { q: "מתי הכניסה והיציאה?", a: "כניסה מ-16:00 ב-Big Kasa וב-Small Kasa. בסטודיו הפרטי הכניסה מ-15:00. יציאה עד 11:00 בכל הדירות." },
         { q: "אפשר להגיע עם כלב?", a: "כן. בעלי חיים מוזמנים בכל שלוש הדירות." },
         {
           q: 'יש ממ"ד או מקלט?',
-          a: "כן. ל-Big Kasa יש מקלט קרוב. ב-Small Kasa יש מקלט משותף במרחק כמה צעדים מהדלת. Quiet Studio משמש גם כמקלט המשותף של הבניין ולכן שכנים עשויים להיכנס בזמן אזעקה.",
+          a: "כן. ל-Big Kasa יש מקלט קרוב. ב-Small Kasa יש מקלט משותף במרחק כמה צעדים מהדלת. הסטודיו הפרטי משמש גם כמקלט המשותף של הבניין ולכן שכנים עשויים להיכנס בזמן אזעקה.",
         },
         { q: "כמה רחוק תל אביב?", a: 'כ-13 ק"מ ברכב. תחנת הרכבת הרצליה במרחק 21 דקות הליכה ויש ממנה רכבות ישירות לתל אביב.' },
         { q: "יש מכונת כביסה?", a: "בכל שלוש הדירות יש מכונת כביסה. ב-Small Kasa יש גם מייבש." },
@@ -96,20 +98,20 @@ export const goodLivingHerzeliya: BrandCopy = {
           "Small Kasa הוא סטודיו בקומת קרקע עם מרפסת ודלת כניסה משלו. החניה החינמית ממש מול הדלת וצריך לשריין אותה בזמן ההזמנה. בפנים יש מיטת קווין, טלוויזיה חכמה ומטבחון עם כירה חשמלית, מיקרוגל ומקרר קטן. בחדר הרחצה יש מכונת כביסה ומייבש. ספה נפתחת לאורח שלישי לפי בקשה. בעלי חיים מוזמנים.",
       },
     },
-    "quiet-studio": {
+    "private-studio": {
       en: {
-        title: "Quiet Studio, Private Entrance | Good Living Herzliya",
+        title: "Private Studio, Own Entrance | Good Living Herzliya",
         description:
-          "29 m² studio in Herzliya with its own entrance, one floor below street level so it stays quiet. Free parking, pets welcome. Sleeps 3.",
+          "Private studio in Herzliya on the -1 floor with its own entrance. Free parking, pets welcome. Sleeps 3.",
         intro:
-          "Quiet Studio is a 29 m² studio one floor below street level, with stairs down to its own entrance. Street noise stays outside. The double bed sits in its own nook and the sofa opens into a bed for a third guest. The kitchen has a full-size fridge, a microwave and a kettle. Separate bathroom with a shower. There's a washing machine too. Free parking. Pets welcome. Good for a longer stay.",
+          "Private Studio is on the -1 floor, with stairs down to its own entrance. Street noise stays outside. The double bed sits in its own nook and the sofa opens into a bed for a third guest. The kitchen has a full-size fridge, a microwave and a kettle. Separate bathroom with a shower. There's a washing machine too. Free parking. Pets welcome. Good for a longer stay.",
       },
       he: {
-        title: "סטודיו שקט עם כניסה נפרדת | Good Living Herzliya",
+        title: "סטודיו פרטי עם כניסה נפרדת | Good Living Herzliya",
         description:
-          'סטודיו של 29 מ"ר בהרצליה עם כניסה נפרדת, קומה אחת מתחת למפלס הרחוב ולכן שקט. חניה חינם ואפשר עם כלב. עד 3 אורחים.',
+          "סטודיו פרטי בהרצליה בקומה מינוס 1, עם כניסה נפרדת. חניה חינם ואפשר עם כלב. עד 3 אורחים.",
         intro:
-          'Quiet Studio הוא סטודיו של 29 מ"ר, קומה אחת מתחת למפלס הרחוב, עם מדרגות שיורדות לכניסה פרטית. רעש הרחוב נשאר בחוץ. המיטה הזוגית בגומחה נפרדת והספה נפתחת למיטה לאורח שלישי. במטבח יש מקרר גדול, מיקרוגל וקומקום. חדר רחצה נפרד עם מקלחת. יש גם מכונת כביסה. חניה חינם. בעלי חיים מוזמנים. מתאים לשהייה ארוכה.',
+          "הסטודיו הפרטי נמצא בקומה מינוס 1, עם מדרגות שיורדות לכניסה פרטית. רעש הרחוב נשאר בחוץ. המיטה הזוגית בגומחה נפרדת והספה נפתחת למיטה לאורח שלישי. במטבח יש מקרר גדול, מיקרוגל וקומקום. חדר רחצה נפרד עם מקלחת. יש גם מכונת כביסה. חניה חינם. בעלי חיים מוזמנים. מתאים לשהייה ארוכה.",
       },
     },
   },
@@ -137,10 +139,10 @@ export const goodLivingHerzeliya: BrandCopy = {
     "afe526d7-19": { en: "Bathroom with washing machine, sink and toilet", he: "חדר רחצה עם מכונת כביסה, כיור ושירותים" },
     "afe526d7-20": { en: "Bathroom with a glass shower and round mirror", he: "חדר רחצה עם מקלחון זכוכית ומראה עגולה" },
     "afe526d7-21": { en: "Shower, vanity and washing machine", he: "מקלחת, ארון כיור ומכונת כביסה" },
-    // Listed under Big Kasa on the live page, but it is the Quiet Studio.
+    // Listed under Big Kasa on the live page, but it is the Private Studio.
     "1791580157783-0": {
-      en: "Quiet Studio living area with a yellow sofa bed and table for two",
-      he: "פינת המגורים בסטודיו השקט עם ספה צהובה ושולחן לשניים",
+      en: "Private Studio living area with a yellow sofa bed and table for two",
+      he: "פינת המגורים בסטודיו הפרטי עם ספה צהובה ושולחן לשניים",
     },
     "1791580276444-0": { en: "Second bedroom with a single bed", he: "חדר שינה שני עם מיטת יחיד" },
     "1791580276444-1": { en: "Single bed and bedside table in the second bedroom", he: "מיטת יחיד ושידה בחדר השינה השני" },
@@ -169,10 +171,10 @@ export const goodLivingHerzeliya: BrandCopy = {
     "d1dd2970-12": { en: "Cupboard with plates, glasses and coffee", he: "ארון עם צלחות, כוסות וקפה" },
     "d1dd2970-13": { en: "Microwave and mini fridge in a cabinet by the bed", he: "מיקרוגל ומקרר קטן בארון ליד המיטה" },
 
-    // Quiet Studio
+    // Private Studio
     "1791580157783-1": {
-      en: "Quiet Studio in Herzliya with a yellow sofa, table for two and a double bed in its own nook",
-      he: "הסטודיו השקט בהרצליה עם ספה צהובה, שולחן לשניים ומיטה זוגית בגומחה",
+      en: "Private Studio in Herzliya with a yellow sofa, table for two and a double bed in its own nook",
+      he: "הסטודיו הפרטי בהרצליה עם ספה צהובה, שולחן לשניים ומיטה זוגית בגומחה",
     },
     "1791580157784-2": { en: "Double bed in its own nook", he: "מיטה זוגית בגומחה נפרדת" },
     "1791580157784-3": { en: "Living area with sofa, reading lamp, table and TV", he: "פינת ישיבה עם ספה, מנורת קריאה, שולחן וטלוויזיה" },
@@ -197,7 +199,7 @@ export const goodLivingHerzeliya: BrandCopy = {
       full: "/brands/good-living-herzeliya/logo.png",
     },
     // Big Kasa living room, Big Kasa garden dining, Small Kasa bed, Small Kasa
-    // terrace, Quiet Studio living area.
+    // terrace, Private Studio living area.
     mosaic: ["afe526d7-1", "afe526d7-10", "d1dd2970-1", "d1dd2970-3", "1791580157784-3"],
     highlights: [
       { icon: "parking", label: { en: "Free parking", he: "חניה חינם" } },

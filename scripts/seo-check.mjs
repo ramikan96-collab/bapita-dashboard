@@ -16,7 +16,7 @@ const PROD = 'https://book.bapita.com'
 const SLUG = 'good-living-herzeliya'
 const BRAND = 'Good Living Herzliya'
 const HERO_FILE = 'afe526d7-3.jpg'
-const UNITS = ['', 'big-kasa', 'small-kasa', 'quiet-studio']
+const UNITS = ['', 'big-kasa', 'small-kasa', 'private-studio']
 
 const pathOf = (lang, unit) => `/${SLUG}${lang === 'he' ? '/he' : ''}${unit ? `/${unit}` : ''}`
 const PAGES = ['en', 'he'].flatMap((lang) => UNITS.map((unit) => ({ lang, unit, path: pathOf(lang, unit) })))

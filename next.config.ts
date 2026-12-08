@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
     return [
       // The unit's old name. This link went out to the owner before the rename.
       { source: "/beit-chai", destination: "/beit-rakia", permanent: true },
+      // Good Living's Quiet Studio was renamed Private Studio on 2026-12-08 and
+      // the old URLs are indexed.
+      { source: "/good-living-herzeliya/quiet-studio", destination: "/good-living-herzeliya/private-studio", statusCode: 301 },
+      { source: "/good-living-herzeliya/he/quiet-studio", destination: "/good-living-herzeliya/he/private-studio", statusCode: 301 },
     ];
   },
   async headers() {
