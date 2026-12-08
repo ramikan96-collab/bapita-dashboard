@@ -108,7 +108,7 @@ function checkPage({ lang, unit, path }, res, h) {
   if (!ld.length) fail('ld', 'no JSON-LD')
   const types = (j) => [].concat(j['@type'])
   for (const j of ld) {
-    if (j.alternateName && String(j.alternateName) !== String(ALT_NAMES)) fail('ld', `alternateName "${j.alternateName}"`)
+    if (j.alternateName && JSON.stringify(j.alternateName) !== JSON.stringify(ALT_NAMES)) fail('ld', `alternateName ${JSON.stringify(j.alternateName)}`)
     const r8 = j.aggregateRating
     if (r8 && !(Number(r8.reviewCount ?? r8.ratingCount) > 0 && r8.ratingValue))
       fail('ld', `aggregateRating without a real count: ${JSON.stringify(r8)}`)
@@ -117,7 +117,7 @@ function checkPage({ lang, unit, path }, res, h) {
   if (!unit) {
     const biz = ld.find((j) => types(j).includes('LodgingBusiness'))
     if (!biz || biz.name !== BRAND) fail('ld', `LodgingBusiness name "${biz?.name}"`)
-    if (String(biz?.alternateName) !== String(ALT_NAMES)) fail('ld', `LodgingBusiness alternateName "${biz?.alternateName}"`)
+    if (JSON.stringify(biz?.alternateName) !== JSON.stringify(ALT_NAMES)) fail('ld', `LodgingBusiness alternateName ${JSON.stringify(biz?.alternateName)}`)
     const faq = ld.find((j) => types(j).includes('FAQPage'))
     if (!faq?.mainEntity?.length) fail('ld', 'no FAQPage')
     for (const q of faq?.mainEntity ?? []) {
