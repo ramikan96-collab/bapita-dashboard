@@ -140,6 +140,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       routesFor(b.slug, null, b.created_at ? new Date(b.created_at) : new Date(), "weekly", 0.8)
     );
 
+    // Guide pages live in the brand copy pack, not in the pages table.
+    slugRoutes = slugRoutes.concat(
+      listed.flatMap((b) =>
+        Object.keys(brandCopy(b.slug)?.guides ?? {}).flatMap((guide) =>
+          routesFor(b.slug, guide, b.created_at ? new Date(b.created_at) : new Date(), "monthly", 0.7)
+        )
+      )
+    );
+
     // Extra pages of the businesses listed above, at book.bapita.com/<slug>/<page>.
     // Scoped to `listed` so the demo and custom-domain exclusions apply to a
     // business's sub-pages exactly as they do to its homepage.

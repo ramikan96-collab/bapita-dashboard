@@ -29,6 +29,13 @@ export const goodLivingHerzeliya: BrandCopy = {
         "Good for a couple, a family of three or a longer work stay. You book directly with the host and can message us on WhatsApp before and during your stay.",
       location:
         "The apartments are at HaRav Kook St 81, Herzliya. HaRav Kook Synagogue is a 2-minute walk. Herzliya train station is a 21-minute walk (1.5 km) with direct trains to Tel Aviv. The marina and the Herzliya Pituach business district are about 4 km away. The beach is about 10 minutes by car. Tel Aviv is about 13 km south and Ben Gurion Airport about 35 km.",
+      locationLink: {
+        after: "HaRav Kook Synagogue is a 2-minute walk.",
+        lead: "Coming for Shabbat? Read about our",
+        label: "Shabbat stay in Herzliya",
+        arrow: "→",
+        page: "shabbat",
+      },
       faq: [
         { q: "How many guests can stay?", a: "Up to 3 in each apartment." },
         { q: "Is parking free?", a: "Yes. Big Kasa and Small Kasa each have a free spot. Reserve it when you book. Small Kasa's spot is right at the door. There's free street parking nearby too." },
@@ -58,6 +65,13 @@ export const goodLivingHerzeliya: BrandCopy = {
         "מתאים לזוג, למשפחה של שלושה או לשהייה ארוכה בגלל עבודה. ההזמנה ישירות מול המארח ואפשר לכתוב לנו בוואטסאפ לפני ההגעה ובמהלך השהייה.",
       location:
         'הדירות נמצאות ברחוב הרב קוק 81 בהרצליה. בית הכנסת הרב קוק במרחק 2 דקות הליכה. תחנת הרכבת הרצליה במרחק 21 דקות הליכה (1.5 ק"מ) ויש ממנה רכבות ישירות לתל אביב. המרינה ואזור התעשייה הרצליה פיתוח במרחק של כ-4 ק"מ. הים במרחק של כ-10 דקות נסיעה. תל אביב כ-13 ק"מ דרומה ונתב"ג כ-35 ק"מ.',
+      locationLink: {
+        after: "בית הכנסת הרב קוק במרחק 2 דקות הליכה.",
+        lead: "באים לשבת? כל הפרטים על",
+        label: "לינה לשבת בהרצליה",
+        arrow: "←",
+        page: "shabbat",
+      },
       faq: [
         { q: "כמה אורחים אפשר בכל דירה?", a: "עד 3 אורחים בכל אחת מהדירות." },
         { q: "יש חניה?", a: "כן. ל-Big Kasa ול-Small Kasa יש חניה חינם וצריך לשריין אותה בזמן ההזמנה. ב-Small Kasa החניה צמודה לדלת. יש גם חניה חינם ברחוב." },
@@ -122,6 +136,107 @@ export const goodLivingHerzeliya: BrandCopy = {
           "סטודיו פרטי בהרצליה בקומה מינוס 1, עם כניסה נפרדת. חניה חינם ברחוב ואפשר עם כלב. עד 3 אורחים.",
         intro:
           "הסטודיו הפרטי נמצא בקומה מינוס 1, עם מדרגות שיורדות לכניסה פרטית. רעש הרחוב נשאר בחוץ. המיטה הזוגית בגומחה נפרדת והספה נפתחת למיטה לאורח שלישי. במטבח יש מקרר גדול, מיקרוגל וקומקום. חדר רחצה נפרד עם מקלחת. יש גם מכונת כביסה. חניה חינם ברחוב. בעלי חיים מוזמנים. מתאים לשהייה ארוכה.",
+      },
+    },
+  },
+
+  // Verbatim from agent-team/agents/debby/content/good-living/2026-12-08-shabbat-page.md,
+  // approved by Rami 2026-12-08. No events, and no kosher, timer or elevator claims.
+  guides: {
+    shabbat: {
+      en: {
+        title: "Shabbat Stay in Herzliya near HaRav Kook Synagogue",
+        description:
+          "Three private places to stay on HaRav Kook Street in Herzliya, a 2-minute walk to the synagogue. Self check-in with no codes. Free parking you reserve ahead.",
+        h1: "Shabbat stay in Herzliya, a 2-minute walk to HaRav Kook Synagogue",
+        intro:
+          "Need somewhere to stay for Shabbat in Herzliya? Good Living Herzliya Apartments are three private places to stay on HaRav Kook Street, a 2-minute walk from HaRav Kook Synagogue. Self check-in has no codes. You can walk to shul and back on Shabbat.",
+        features: {
+          heading: "Ready for Shabbat",
+          items: [
+            "Self check-in with no codes, fine for Shabbat.",
+            "A Shabbat hot plate in Big Kasa. Need one in Small Kasa or Private Studio? Ask us before you arrive.",
+            "Early check-in on Friday or late check-out after Shabbat ends: ask us. Extra fee, subject to availability.",
+            "Free parking at Big Kasa and Small Kasa when you reserve it. Free street parking nearby too.",
+            "Up to 3 guests in each. Pets welcome.",
+          ],
+        },
+        units: {
+          heading: "Three places",
+          items: [
+            { page: "big-kasa", name: "Big Kasa", text: "two bedrooms and a 24 m² private garden." },
+            { page: "small-kasa", name: "Small Kasa", text: "a studio with a terrace, wheelchair accessible, parking at the door." },
+            { page: "private-studio", name: "Private Studio", text: "its own entrance and a full kitchen, on the -1 floor." },
+          ],
+        },
+        nearby: {
+          heading: "Nearby",
+          items: [
+            "HaRav Kook Synagogue: a 2-minute walk.",
+            "A free Shabbat bus stops very close by. It goes to Tel Aviv, Herzliya beach and Herzliya center.",
+          ],
+        },
+        note: { heading: "Good to know", text: "The apartments are for staying only. No events or parties." },
+        faq: {
+          heading: "FAQ",
+          items: [
+            { q: "Can I go out and come back on Shabbat?", a: "Yes. There's no code to enter. Walk to shul and back without pressing anything." },
+            { q: "Is there a hot plate?", a: "Big Kasa has a Shabbat hot plate. Need one in another unit? Ask us before you arrive." },
+            {
+              q: "Can I stay until Shabbat ends?",
+              a: "You can ask for a late check-out after Shabbat or an early check-in on Friday. It's an extra fee and depends on availability. Ask us ahead.",
+            },
+            { q: "How many guests?", a: "Up to 3 in each." },
+          ],
+        },
+        button: "Check dates and book",
+      },
+      he: {
+        title: "לינה לשבת בהרצליה ליד בית הכנסת הרב קוק | Good Living",
+        description:
+          "שלוש יחידות אירוח ברחוב הרב קוק בהרצליה, 2 דקות הליכה מבית הכנסת. כניסה עצמית בלי קוד, פלטה ב-Big Kasa וחניה חינם בשריון מראש.",
+        h1: "לינה לשבת בהרצליה, 2 דקות הליכה מבית הכנסת הרב קוק",
+        intro:
+          "צריך מקום לשבת בהרצליה? Good Living Herzliya Apartments הן שלוש יחידות אירוח פרטיות ברחוב הרב קוק, 2 דקות הליכה מבית הכנסת הרב קוק. הכניסה עצמית ובלי קוד, אז אפשר לצאת לתפילה ולחזור גם בשבת.",
+        features: {
+          heading: "מה יש לשבת",
+          items: [
+            "כניסה עצמית בלי קוד, שמתאימה לשבת.",
+            "פלטה לשבת ב-Big Kasa. צריך פלטה ב-Small Kasa או בסטודיו הפרטי? אפשר לשאול אותנו מראש.",
+            "כניסה מוקדמת ביום שישי או יציאה מאוחרת במוצאי שבת: אפשר לבקש, בתוספת תשלום ולפי זמינות.",
+            "חניה חינם ב-Big Kasa וב-Small Kasa בשריון מראש. יש גם חניה חינם ברחוב.",
+            "עד 3 אורחים בכל יחידה. בעלי חיים מוזמנים.",
+          ],
+        },
+        units: {
+          heading: "שלוש יחידות",
+          items: [
+            { page: "big-kasa", name: "Big Kasa", text: 'שני חדרי שינה וגינה פרטית של 24 מ"ר.' },
+            { page: "small-kasa", name: "Small Kasa", text: "סטודיו עם מרפסת, נגיש לכיסא גלגלים, חניה ליד הדלת." },
+            { page: "private-studio", name: "הסטודיו הפרטי", text: "כניסה נפרדת ומטבח מלא, בקומה מינוס 1." },
+          ],
+        },
+        nearby: {
+          heading: "בסביבה",
+          items: [
+            "בית הכנסת הרב קוק: 2 דקות הליכה.",
+            "אוטובוס חינם בשבת עוצר ממש קרוב ומגיע לתל אביב, לחוף הרצליה ולמרכז הרצליה.",
+          ],
+        },
+        note: { heading: "חשוב לדעת", text: "היחידות מיועדות ללינה בלבד. אין אירועים ומסיבות." },
+        faq: {
+          heading: "שאלות",
+          items: [
+            { q: "אפשר לצאת ולחזור בשבת?", a: "כן. הכניסה בלי קוד, אז אפשר לצאת לתפילה ולחזור בלי להקיש כלום." },
+            { q: "יש פלטה?", a: "ב-Big Kasa יש פלטה לשבת. צריך פלטה ביחידה אחרת? אפשר לשאול אותנו מראש." },
+            {
+              q: "אפשר להישאר עד אחרי צאת השבת?",
+              a: "אפשר לבקש יציאה מאוחרת במוצאי שבת או כניסה מוקדמת ביום שישי. זה בתוספת תשלום ולפי זמינות, אז כדאי לשאול מראש.",
+            },
+            { q: "כמה אורחים אפשר?", a: "עד 3 אורחים בכל יחידה." },
+          ],
+        },
+        button: "לבדוק תאריכים ולהזמין",
       },
     },
   },

@@ -9,6 +9,7 @@ import { shouldNoindex, NOINDEX_ROBOTS } from "@/lib/noindex";
 import { langPath, photoAlt, type CopyLang } from "@/lib/brand-copy";
 import { brandCopy } from "@/lib/brand-copy/registry";
 import { PageShell } from "./PageShell";
+import { guideMetadata, renderGuide } from "./guide-page";
 
 // An extra page, shared by /<slug>/<page> and (for a business with a brand copy
 // pack) /<slug>/he/<page>. Lives outside page.tsx because a page file may only
@@ -37,17 +38,46 @@ interface Loaded {
   siblings: Pick<Page, "id" | "slug" | "title" | "title_he">[];
 }
 
-async function load(slug: string, pageSlug: string): Promise<Loaded | null> {
-  const supabase = getPublicClient();
-
-  const { data: business, error } = await supabase
+async function loadBusiness(slug: string): Promise<Business | null> {
+  const { data, error } = await getPublicClient()
     .from("businesses")
     .select(BUSINESS_COLUMNS)
     .eq("slug", slug)
     .single();
 
-  if (error || !business) return null;
-  const b = business as unknown as Business;
+  return error || !data ? null : (data as unknown as Business);
+}
+
+async function loadServices(businessId: string): Promise<Service[]> {
+  const { data } = await getPublicClient()
+    .from("services")
+    .select("*")
+    .eq("business_id", businessId)
+    .eq("active", true)
+    .order("display_order");
+
+  return (data || []) as Service[];
+}
+
+/** The pack's guide at this URL, with its business, or null when it is not one. */
+async function loadGuide(slug: string, pageSlug: string, lang: CopyLang) {
+  const copy = brandCopy(slug);
+  const guide = copy?.guides?.[pageSlug]?.[lang];
+  if (!copy || !guide) return null;
+  const business = await loadBusiness(slug);
+  if (!business || !isStay(business)) return null;
+  // Same brand name in both languages, as on the pack's other pages.
+  business.name = copy.name;
+  business.name_he = null;
+  business.default_lang = lang;
+  return { slug, pageSlug, lang, business, copy, guide };
+}
+
+async function load(slug: string, pageSlug: string): Promise<Loaded | null> {
+  const supabase = getPublicClient();
+
+  const b = await loadBusiness(slug);
+  if (!b) return null;
 
   // RLS hides unpublished pages from anon, so "not found" and "not published"
   // are the same 404 here — no way to probe for a draft page's existence.
@@ -61,14 +91,7 @@ async function load(slug: string, pageSlug: string): Promise<Loaded | null> {
   if (!page) return null;
   const p = page as unknown as Page;
 
-  const { data: services } = await supabase
-    .from("services")
-    .select("*")
-    .eq("business_id", b.id)
-    .eq("active", true)
-    .order("display_order");
-
-  const all = (services || []) as Service[];
+  const all = await loadServices(b.id);
   const service = all.find((s) => s.id === p.service_id) ?? null;
 
   // A detail page with no images of its own shows its unit's photo group, so
@@ -109,6 +132,9 @@ export async function renderExtraPage(slug: string, pageSlug: string, urlLang?: 
   const copy = brandCopy(slug);
   if (urlLang && !copy) return notFound();
   const lang: CopyLang = urlLang ?? "en";
+
+  const guide = await loadGuide(slug, pageSlug, lang);
+  if (guide) return renderGuide({ ...guide, services: await loadServices(guide.business.id) });
 
   const loaded = await load(slug, pageSlug);
   if (!loaded) return notFound();
@@ -224,6 +250,9 @@ export async function extraPageMetadata(slug: string, pageSlug: string, urlLang?
   const copy = brandCopy(slug);
   if (urlLang && !copy) return { title: "Not found" };
   const lang: CopyLang = urlLang ?? "en";
+
+  const guide = await loadGuide(slug, pageSlug, lang);
+  if (guide) return guideMetadata(guide);
 
   const loaded = await load(slug, pageSlug);
   if (!loaded) return { title: "Not found" };

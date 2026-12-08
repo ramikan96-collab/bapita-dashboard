@@ -105,6 +105,9 @@ export function StayShowcasePage({ business, services, pages, copy, showcase }: 
   const t = translations[lang];
   const isRtl = lang === "he";
   const home = copy.home[lang];
+  // The location paragraph is split after one sentence to take the guide link.
+  const link = business.slug ? home.locationLink : undefined;
+  const cut = link && home.location.includes(link.after) ? home.location.indexOf(link.after) + link.after.length : -1;
   const langHrefs = business.slug ? { en: langPath(business.slug, "en"), he: langPath(business.slug, "he") } : null;
   const altFor = (src: string) => photoAlt(copy, src, lang);
   const pageLinks = buildPageLinks(business, pages, lang === "he" ? "/he" : "");
@@ -373,7 +376,17 @@ export function StayShowcasePage({ business, services, pages, copy, showcase }: 
               <section className="sc-sec" id="location">
                 <SectionTitle title={t.location.title} href={pageLinks.section("location")} headingFont={headingFont} />
                 <div className="sc-card">
-                  <p className="sc-text">{home.location}</p>
+                  <p className="sc-text">
+                    {link && cut >= 0 ? (
+                      <>
+                        {home.location.slice(0, cut)} {link.lead}{" "}
+                        <Link href={langPath(business.slug!, lang, link.page)}>{link.label}</Link> {link.arrow}
+                        {/* .sc-text keeps newlines: the rest starts on its own line. */}
+                        {"\n"}
+                        {home.location.slice(cut).trimStart()}
+                      </>
+                    ) : home.location}
+                  </p>
                   <SectionLocation address={business.address!} darkColor={D.text} accentColor={accent} directionsLabel={t.location.directions} googleMapsUrl={business.google_maps_url} wazeUrl={business.waze_url} />
                 </div>
               </section>
@@ -557,6 +570,7 @@ const CSS = `
 .sc-card { background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: 12px; padding: 18px; }
 .sc-text { margin: 0 0 16px; font-size: 15px; line-height: 1.8; color: #cfcfcf; white-space: pre-line; }
 .sc-host .sc-text { margin: 0; }
+.sc-root .sc-text a { color: var(--sc-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Units */
 .sc-units { display: flex; flex-direction: column; gap: 14px; }

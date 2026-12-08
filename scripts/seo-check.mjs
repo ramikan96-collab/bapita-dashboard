@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Technical SEO gate for the Good Living Herzliya pages (Job 26): the 4 EN + 4 HE URLs,
+// Technical SEO gate for the Good Living Herzliya pages (Job 26): the 5 EN + 5 HE URLs,
 // sitemap.xml and robots.txt, checked against one base URL. Exits 1 on any failure.
 //
 //   node scripts/seo-check.mjs [base] [--verbose]
@@ -18,7 +18,14 @@ const BRAND = 'Good Living Herzliya'
 // The Google Maps name. JSON-LD only.
 const ALT_NAMES = ['Good Living Herzliya Apartments', 'Good Living, Herzliya Apartments']
 const HERO_FILE = 'afe526d7-3.jpg'
-const UNITS = ['', 'big-kasa', 'small-kasa', 'private-studio']
+const UNITS = ['', 'big-kasa', 'small-kasa', 'private-studio', 'shabbat']
+// Guide pages carry their approved title as is, without the brand suffix.
+const GUIDE_TITLES = {
+  shabbat: {
+    en: 'Shabbat Stay in Herzliya near HaRav Kook Synagogue',
+    he: 'לינה לשבת בהרצליה ליד בית הכנסת הרב קוק | Good Living',
+  },
+}
 
 const pathOf = (lang, unit) => `/${SLUG}${lang === 'he' ? '/he' : ''}${unit ? `/${unit}` : ''}`
 const PAGES = ['en', 'he'].flatMap((lang) => UNITS.map((unit) => ({ lang, unit, path: pathOf(lang, unit) })))
@@ -68,7 +75,8 @@ function checkPage({ lang, unit, path }, res, h) {
   // title + description
   const titles = all(head, /<title[^>]*>([\s\S]*?)<\/title>/g).map((m) => text(m[1]))
   const title = titles[0] ?? ''
-  titles.length === 1 && title.endsWith(`| ${BRAND}`) ? pass('title') : fail('title', `title "${title}" (${titles.length} tags)`)
+  const guide = GUIDE_TITLES[unit]
+  titles.length === 1 && (guide ? title === guide[lang] : title.endsWith(`| ${BRAND}`)) ? pass('title') : fail('title', `title "${title}" (${titles.length} tags)`)
   const description = meta('description')
   description ? pass('desc') : fail('desc', 'no meta description')
 
@@ -114,16 +122,29 @@ function checkPage({ lang, unit, path }, res, h) {
       fail('ld', `aggregateRating without a real count: ${JSON.stringify(r8)}`)
   }
   const visible = text(h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, ''))
-  if (!unit) {
-    const biz = ld.find((j) => types(j).includes('LodgingBusiness'))
-    if (!biz || biz.name !== BRAND) fail('ld', `LodgingBusiness name "${biz?.name}"`)
-    if (JSON.stringify(biz?.alternateName) !== JSON.stringify(ALT_NAMES)) fail('ld', `LodgingBusiness alternateName ${JSON.stringify(biz?.alternateName)}`)
+  const faqVisible = () => {
     const faq = ld.find((j) => types(j).includes('FAQPage'))
     if (!faq?.mainEntity?.length) fail('ld', 'no FAQPage')
     for (const q of faq?.mainEntity ?? []) {
       if (!visible.includes(q.name) || !visible.includes(q.acceptedAnswer?.text))
         fail('ld', `FAQ not visible on the page: "${q.name}"`)
     }
+  }
+  if (!unit) {
+    for (const g of Object.keys(GUIDE_TITLES)) {
+      if (!h.includes(`href="${pathOf(lang, g)}"`)) fail('ld', `no link to ${pathOf(lang, g)}`)
+    }
+    const biz = ld.find((j) => types(j).includes('LodgingBusiness'))
+    if (!biz || biz.name !== BRAND) fail('ld', `LodgingBusiness name "${biz?.name}"`)
+    if (JSON.stringify(biz?.alternateName) !== JSON.stringify(ALT_NAMES)) fail('ld', `LodgingBusiness alternateName ${JSON.stringify(biz?.alternateName)}`)
+    faqVisible()
+  } else if (guide) {
+    const page = ld.find((j) => types(j).includes('WebPage'))
+    if (page?.isPartOf?.name !== BRAND) fail('ld', `WebPage isPartOf "${page?.isPartOf?.name}"`)
+    for (const u of UNITS.filter((u) => u && !GUIDE_TITLES[u])) {
+      if (!h.includes(`href="${pathOf(lang, u)}"`)) fail('ld', `no link to ${pathOf(lang, u)}`)
+    }
+    faqVisible()
   } else {
     const acc = ld.find((j) => types(j).includes('Accommodation'))
     if (!acc || acc.containedInPlace?.name !== BRAND) fail('ld', `Accommodation containedInPlace "${acc?.containedInPlace?.name}"`)
@@ -177,7 +198,7 @@ if (firstOptimized[0]) {
   failures.push('img format: no /_next/image src found on any page')
 }
 
-// sitemap.xml: all 8 with a real lastmod, nothing that is not a public page.
+// sitemap.xml: all 10 with a real lastmod, nothing that is not a public page.
 {
   const { res, body } = await get(`${base}/sitemap.xml`)
   const entries = all(body, /<url>([\s\S]*?)<\/url>/g).map((m) => ({

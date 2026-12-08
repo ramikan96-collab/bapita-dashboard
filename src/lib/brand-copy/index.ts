@@ -27,9 +27,40 @@ export interface HomeCopy {
   intro: string;
   about: string;
   location: string;
+  /** A link to a guide page, placed inside `location` (showcase layout only). */
+  locationLink?: InlineLink;
   faq: FaqItem[];
   /** Alt for the hero and the share image. */
   heroAlt: string;
+}
+
+export interface InlineLink {
+  /** Sentence of the paragraph the link follows, exactly as written there. */
+  after: string;
+  lead: string;
+  label: string;
+  arrow: string;
+  /** Guide slug it points to, in the same language. */
+  page: string;
+}
+
+/**
+ * A text page that lives only in the pack: no database row, so it is not in the
+ * site's navigation. Served at /<slug>/<guide> and /<slug>/he/<guide>, for stay
+ * businesses (its button opens the stay booking flow).
+ */
+export interface GuideCopy {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  features: { heading: string; items: string[] };
+  /** Each links to that unit's extra page (`page`) in the same language. */
+  units: { heading: string; items: { page: string; name: string; text: string }[] };
+  nearby: { heading: string; items: string[] };
+  note: { heading: string; text: string };
+  faq: { heading: string; items: FaqItem[] };
+  button: string;
 }
 
 export interface UnitCopy {
@@ -77,6 +108,8 @@ export interface BrandCopy {
   home: Record<CopyLang, HomeCopy>;
   /** Keyed by extra-page slug. */
   units: Record<string, Record<CopyLang, UnitCopy>>;
+  /** Keyed by URL slug. */
+  guides?: Record<string, Record<CopyLang, GuideCopy>>;
   /**
    * Photo alt text keyed by storage file name, minus the upload timestamp and
    * extension: "1790000109112-afe526d7-1.jpg" is "afe526d7-1".
