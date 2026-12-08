@@ -65,6 +65,8 @@ export interface BrandCopy {
   name: string;
   /** Other names the business goes by. JSON-LD `alternateName` only, never shown. */
   alternateNames?: string[];
+  /** One unit's own wording for an amenity tag: by service id, then amenity key. */
+  amenityLabels?: Record<string, Record<string, Record<CopyLang, string>>>;
   /** Date this copy last changed. Feeds sitemap lastmod. */
   updated: string;
   /**

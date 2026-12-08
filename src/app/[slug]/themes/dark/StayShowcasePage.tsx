@@ -293,7 +293,7 @@ export function StayShowcasePage({ business, services, pages, copy, showcase }: 
                     const cover = photos[0] ?? business.hero_image_url ?? null;
                     const name = unitName(unit);
                     const desc = isRtl && unit.description_he ? unit.description_he : unit.description;
-                    const amenities = amenityLabels(unit.amenities, isRtl ? "he" : "en");
+                    const amenities = amenityLabels(unit.amenities, isRtl ? "he" : "en", copy.amenityLabels?.[unit.id]);
                     const shown = amenities.slice(0, MAX_CARD_AMENITIES);
                     const href = pageLinks.service(unit.id);
                     const isSel = unit.id === selectedId;

@@ -32,11 +32,18 @@ export type AmenityKey = (typeof AMENITIES)[number]["key"];
 
 const BY_KEY = new Map<string, (typeof AMENITIES)[number]>(AMENITIES.map((a) => [a.key, a]));
 
-/** Labels for a unit's amenities, in catalogue order, unknown keys dropped. */
-export function amenityLabels(keys: string[] | null | undefined, lang: "en" | "he"): string[] {
+/**
+ * Labels for a unit's amenities, in catalogue order, unknown keys dropped.
+ * `own` rewords single tags for one unit (a brand copy pack's `amenityLabels`).
+ */
+export function amenityLabels(
+  keys: string[] | null | undefined,
+  lang: "en" | "he",
+  own?: Record<string, { en: string; he: string }>,
+): string[] {
   if (!keys?.length) return [];
   const set = new Set(keys);
-  return AMENITIES.filter((a) => set.has(a.key)).map((a) => (lang === "he" ? a.he : a.en));
+  return AMENITIES.filter((a) => set.has(a.key)).map((a) => own?.[a.key]?.[lang] ?? (lang === "he" ? a.he : a.en));
 }
 
 export function isAmenityKey(key: string): key is AmenityKey {

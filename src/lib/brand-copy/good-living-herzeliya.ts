@@ -10,6 +10,12 @@ export const goodLivingHerzeliya: BrandCopy = {
   alternateNames: ["Good Living Herzliya Apartments", "Good Living, Herzliya Apartments"],
   updated: "2026-12-08",
   googleRatingOnly: true,
+  // Private Studio has no spot of its own, only the street.
+  amenityLabels: {
+    "32fb63be-2944-4b7d-a62c-81c7ae2a88d2": {
+      "free-parking": { en: "Free street parking", he: "חניה חינם ברחוב" },
+    },
+  },
 
   home: {
     en: {

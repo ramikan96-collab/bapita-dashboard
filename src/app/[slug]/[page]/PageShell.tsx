@@ -92,7 +92,7 @@ export function PageShell({ business, page, service, services, photos, siblings,
       ]
     : [];
   const specs = ownSpecs.length ? ownSpecs : unitSpecs;
-  const amenities = stay && unit ? amenityLabels(unit.amenities, isRtl ? "he" : "en") : [];
+  const amenities = stay && unit ? amenityLabels(unit.amenities, isRtl ? "he" : "en", copy?.amenityLabels?.[unit.id]) : [];
   const images = c.images?.length ? c.images : unit && photos.length ? photos : null;
   const hero   = c.hero_image_url || images?.[0] || business.hero_image_url || null;
   // The hero is already on screen — don't repeat it as the first gallery tile.

@@ -161,7 +161,7 @@ export async function renderExtraPage(slug: string, pageSlug: string, urlLang?: 
           ...(service.max_guests ? { occupancy: { "@type": "QuantitativeValue", maxValue: service.max_guests } } : {}),
           ...(service.amenities?.length
             ? {
-                amenityFeature: amenityLabels(service.amenities, lang).map((name) => ({
+                amenityFeature: amenityLabels(service.amenities, lang, copy?.amenityLabels?.[service.id]).map((name) => ({
                   "@type": "LocationFeatureSpecification",
                   name,
                   value: true,
