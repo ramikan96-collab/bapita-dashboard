@@ -122,7 +122,8 @@ export const he = {
   },
   // Extra pages (multi-page add-on).
   page: {
-    back: (name: string) => `→ חזרה ל${name}`,
+    // The prefix ל takes a hyphen before a name that does not start in Hebrew.
+    back: (name: string) => `→ חזרה ל${/^[א-ת]/.test(name) ? "" : "-"}${name}`,
     details: "פרטים",
     more: "עוד",
     gallery: "תמונות",
