@@ -400,7 +400,15 @@ export function StayShowcasePage({ business, services, pages, copy, showcase }: 
                   {home.faq.map((f) => (
                     <div key={f.q} className="sc-card">
                       <h3>{f.q}</h3>
-                      <p>{f.a}</p>
+                      <p>
+                        {f.a}
+                        {f.link && business.slug && (
+                          <>
+                            {" "}{f.link.lead}{" "}
+                            <Link href={langPath(business.slug, lang, f.link.page)}>{f.link.label}</Link> {f.link.arrow}
+                          </>
+                        )}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -570,7 +578,7 @@ const CSS = `
 .sc-card { background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: 12px; padding: 18px; }
 .sc-text { margin: 0 0 16px; font-size: 15px; line-height: 1.8; color: #cfcfcf; white-space: pre-line; }
 .sc-host .sc-text { margin: 0; }
-.sc-root .sc-text a { color: var(--sc-accent); text-decoration: underline; text-underline-offset: 3px; }
+.sc-root .sc-text a, .sc-root .sc-faq a { color: var(--sc-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Units */
 .sc-units { display: flex; flex-direction: column; gap: 14px; }

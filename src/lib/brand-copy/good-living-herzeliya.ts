@@ -4,6 +4,9 @@ import type { BrandCopy } from "./index";
 // (sections 1, 2 and 4), approved by Rami 2026-10-10. Debby owns the words.
 // 2026-12-08 (Debby's brief): Quiet Studio renamed to Private Studio, 29 m²
 // dropped, synagogue added to the location paragraph.
+// The approved garden photo, resized from debby/assets/listing-photos-2026-11.
+const PETS_IMAGE = { src: "/brands/good-living-herzeliya/big-kasa-garden.jpg", width: 1600, height: 1806 };
+
 export const goodLivingHerzeliya: BrandCopy = {
   name: "Good Living Herzliya",
   // The Google Maps name, so Google ties the site to the Maps profile.
@@ -44,7 +47,11 @@ export const goodLivingHerzeliya: BrandCopy = {
           q: "What are the check-in and check-out times?",
           a: "Check-in is from 16:00 at Big Kasa and Small Kasa. Private Studio opens at 15:00. Check-out is by 11:00 at all three.",
         },
-        { q: "Can I bring my dog?", a: "Yes. Pets are welcome in all three apartments." },
+        {
+          q: "Can I bring my dog?",
+          a: "Yes. Pets are welcome in all three apartments.",
+          link: { lead: "More about", label: "staying in Herzliya with a pet", arrow: "→", page: "pets" },
+        },
         {
           q: "Is there a shelter?",
           a: "Yes. Big Kasa has a shelter nearby. Small Kasa has a shared shelter a few steps from the door. Private Studio is also the building's shared shelter. Neighbours may come in during a siren.",
@@ -77,7 +84,11 @@ export const goodLivingHerzeliya: BrandCopy = {
         { q: "יש חניה?", a: "כן. ל-Big Kasa ול-Small Kasa יש חניה חינם וצריך לשריין אותה בזמן ההזמנה. ב-Small Kasa החניה צמודה לדלת. יש גם חניה חינם ברחוב." },
         { q: "הדירות נגישות לכיסא גלגלים?", a: "Small Kasa נגישה לכיסא גלגלים. Big Kasa והסטודיו הפרטי לא מותאמים." },
         { q: "מתי הכניסה והיציאה?", a: "כניסה מ-16:00 ב-Big Kasa וב-Small Kasa. בסטודיו הפרטי הכניסה מ-15:00. יציאה עד 11:00 בכל הדירות." },
-        { q: "אפשר להגיע עם כלב?", a: "כן. בעלי חיים מוזמנים בכל שלוש הדירות." },
+        {
+          q: "אפשר להגיע עם כלב?",
+          a: "כן. בעלי חיים מוזמנים בכל שלוש הדירות.",
+          link: { lead: "כל הפרטים על", label: "לינה עם כלב בהרצליה", arrow: "←", page: "pets" },
+        },
         {
           q: 'יש ממ"ד או מקלט?',
           a: "כן. ל-Big Kasa יש מקלט קרוב. ב-Small Kasa יש מקלט משותף במרחק כמה צעדים מהדלת. הסטודיו הפרטי משמש גם כמקלט המשותף של הבניין ולכן שכנים עשויים להיכנס בזמן אזעקה.",
@@ -234,6 +245,99 @@ export const goodLivingHerzeliya: BrandCopy = {
               a: "אפשר לבקש יציאה מאוחרת במוצאי שבת או כניסה מוקדמת ביום שישי. זה בתוספת תשלום ולפי זמינות, אז כדאי לשאול מראש.",
             },
             { q: "כמה אורחים אפשר?", a: "עד 3 אורחים בכל יחידה." },
+          ],
+        },
+        button: "לבדוק תאריכים ולהזמין",
+      },
+    },
+    // Verbatim from agent-team/agents/debby/content/good-living/2026-12-08-pets-page.md,
+    // approved by Rami 2026-12-08. No size limits, prices or extra pet rules.
+    pets: {
+      en: {
+        title: "Pet-Friendly Apartments in Herzliya | Good Living",
+        description:
+          "Three places to stay in Herzliya that welcome your dog or cat. Big Kasa has a fenced private garden. Dog parks nearby. One pet per stay.",
+        h1: "Pet-friendly places to stay in Herzliya",
+        intro:
+          "Bringing your dog or cat? Good Living Herzliya Apartments are three private places to stay on HaRav Kook Street in Herzliya. Pets are welcome in all three. Big Kasa has a fenced garden. There are dog parks and parks for walks nearby.",
+        image: { ...PETS_IMAGE, alt: "Big Kasa's fenced private garden in Herzliya, seen from above" },
+        features: {
+          heading: "Bringing a pet",
+          icon: "pets",
+          items: [
+            "One pet per stay, a dog or a cat.",
+            "Any pet fee depends on the pet. Tell us about yours when you book.",
+            "Your pet can stay in the apartment when you go out.",
+            "Big Kasa's 24 m² garden is fenced. Your dog can be off the leash there.",
+          ],
+        },
+        units: {
+          heading: "Three places",
+          items: [
+            { page: "big-kasa", name: "Big Kasa", text: "two bedrooms and a fenced 24 m² private garden." },
+            { page: "small-kasa", name: "Small Kasa", text: "a ground-floor studio with its own terrace and front door." },
+            { page: "private-studio", name: "Private Studio", text: "its own entrance and a full kitchen, on the -1 floor." },
+          ],
+        },
+        nearby: {
+          heading: "Nearby",
+          items: [
+            "Lots of dog parks and parks for walks, including one across from the Yellow gas station and one near Seven Stars Mall.",
+          ],
+        },
+        faq: {
+          heading: "FAQ",
+          items: [
+            { q: "Can I bring a cat?", a: "Yes. Dogs and cats are both welcome. One pet per stay." },
+            { q: "Is there a pet fee?", a: "It depends on the pet. Tell us about yours when you book and we'll confirm." },
+            { q: "Can my dog stay alone in the apartment?", a: "Yes. Your pet can stay in when you go out." },
+            {
+              q: "Where can I walk my dog?",
+              a: "There are dog parks and parks for walks nearby, including one across from the Yellow gas station and one near Seven Stars Mall.",
+            },
+            { q: "How many pets can I bring?", a: "One per stay." },
+          ],
+        },
+        button: "Check dates and book",
+      },
+      he: {
+        title: "לינה עם כלב בהרצליה: דירות שמקבלות בעלי חיים | Good Living",
+        description:
+          "שלוש יחידות אירוח בהרצליה שמקבלות כלבים וחתולים. ב-Big Kasa יש גינה פרטית מגודרת. גינות כלבים בסביבה. חיית מחמד אחת לשהייה.",
+        h1: "לינה עם כלב בהרצליה: שלושה מקומות לינה שמקבלים בעלי חיים",
+        intro:
+          "באים עם כלב או חתול? Good Living Herzliya Apartments הן שלוש יחידות אירוח פרטיות ברחוב הרב קוק בהרצליה. בעלי חיים מוזמנים בכל שלוש היחידות. ב-Big Kasa יש גינה מגודרת. בסביבה יש גינות כלבים ופארקים להליכה.",
+        image: { ...PETS_IMAGE, alt: "הגינה הפרטית המגודרת של Big Kasa בהרצליה, מלמעלה" },
+        features: {
+          heading: "מה חשוב לדעת",
+          icon: "pets",
+          items: [
+            "חיית מחמד אחת לשהייה, כלב או חתול.",
+            "אם יש תוספת תשלום, היא תלויה בחיה. אפשר לספר לנו עליה בזמן ההזמנה.",
+            "אפשר להשאיר את חיית המחמד ביחידה כשיוצאים.",
+            'הגינה של Big Kasa, 24 מ"ר, מגודרת. הכלב יכול להסתובב בה בלי רצועה.',
+          ],
+        },
+        units: {
+          heading: "שלוש יחידות",
+          items: [
+            { page: "big-kasa", name: "Big Kasa", text: 'שני חדרי שינה וגינה פרטית מגודרת של 24 מ"ר.' },
+            { page: "small-kasa", name: "Small Kasa", text: "סטודיו בקומת הקרקע עם מרפסת וכניסה משלו." },
+            { page: "private-studio", name: "הסטודיו הפרטי", text: "כניסה נפרדת ומטבח מלא, בקומה מינוס 1." },
+          ],
+        },
+        nearby: {
+          heading: "בסביבה",
+          items: ["הרבה גינות כלבים ופארקים להליכה, בין היתר מול תחנת הדלק Yellow וליד קניון שבעת הכוכבים."],
+        },
+        faq: {
+          heading: "שאלות",
+          items: [
+            { q: "אפשר להגיע עם חתול?", a: "כן. גם כלבים וגם חתולים מוזמנים. חיית מחמד אחת לשהייה." },
+            { q: "יש תוספת תשלום על חיית מחמד?", a: "זה תלוי בחיה. אפשר לספר לנו עליה בזמן ההזמנה ונאשר." },
+            { q: "אפשר להשאיר את הכלב לבד ביחידה?", a: "כן. אפשר להשאיר את חיית המחמד ביחידה כשיוצאים." },
+            { q: "איפה אפשר לטייל עם הכלב?", a: "יש בסביבה גינות כלבים ופארקים להליכה, למשל מול תחנת הדלק Yellow וליד קניון שבעת הכוכבים." },
+            { q: "כמה חיות מחמד אפשר?", a: "אחת לשהייה." },
           ],
         },
         button: "לבדוק תאריכים ולהזמין",

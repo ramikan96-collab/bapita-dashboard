@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Technical SEO gate for the Good Living Herzliya pages (Job 26): the 5 EN + 5 HE URLs,
+// Technical SEO gate for the Good Living Herzliya pages (Job 26): the 6 EN + 6 HE URLs,
 // sitemap.xml and robots.txt, checked against one base URL. Exits 1 on any failure.
 //
 //   node scripts/seo-check.mjs [base] [--verbose]
@@ -18,12 +18,16 @@ const BRAND = 'Good Living Herzliya'
 // The Google Maps name. JSON-LD only.
 const ALT_NAMES = ['Good Living Herzliya Apartments', 'Good Living, Herzliya Apartments']
 const HERO_FILE = 'afe526d7-3.jpg'
-const UNITS = ['', 'big-kasa', 'small-kasa', 'private-studio', 'shabbat']
+const UNITS = ['', 'big-kasa', 'small-kasa', 'private-studio', 'shabbat', 'pets']
 // Guide pages carry their approved title as is, without the brand suffix.
 const GUIDE_TITLES = {
   shabbat: {
     en: 'Shabbat Stay in Herzliya near HaRav Kook Synagogue',
     he: 'לינה לשבת בהרצליה ליד בית הכנסת הרב קוק | Good Living',
+  },
+  pets: {
+    en: 'Pet-Friendly Apartments in Herzliya | Good Living',
+    he: 'לינה עם כלב בהרצליה: דירות שמקבלות בעלי חיים | Good Living',
   },
 }
 
@@ -198,7 +202,7 @@ if (firstOptimized[0]) {
   failures.push('img format: no /_next/image src found on any page')
 }
 
-// sitemap.xml: all 10 with a real lastmod, nothing that is not a public page.
+// sitemap.xml: all 12 with a real lastmod, nothing that is not a public page.
 {
   const { res, body } = await get(`${base}/sitemap.xml`)
   const entries = all(body, /<url>([\s\S]*?)<\/url>/g).map((m) => ({

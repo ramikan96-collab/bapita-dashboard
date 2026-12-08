@@ -18,6 +18,8 @@ export type CopyLang = "en" | "he";
 export interface FaqItem {
   q: string;
   a: string;
+  /** A link to a guide page after the answer (home FAQ, showcase layout only). */
+  link?: GuideLink;
 }
 
 export interface HomeCopy {
@@ -34,14 +36,17 @@ export interface HomeCopy {
   heroAlt: string;
 }
 
-export interface InlineLink {
-  /** Sentence of the paragraph the link follows, exactly as written there. */
-  after: string;
+export interface GuideLink {
   lead: string;
   label: string;
   arrow: string;
   /** Guide slug it points to, in the same language. */
   page: string;
+}
+
+export interface InlineLink extends GuideLink {
+  /** Sentence of the paragraph the link follows, exactly as written there. */
+  after: string;
 }
 
 /**
@@ -54,11 +59,13 @@ export interface GuideCopy {
   description: string;
   h1: string;
   intro: string;
-  features: { heading: string; items: string[] };
+  /** One photo under the intro. `src` is a file in /public. */
+  image?: { src: string; width: number; height: number; alt: string };
+  features: { heading: string; icon?: ShowcaseIcon; items: string[] };
   /** Each links to that unit's extra page (`page`) in the same language. */
   units: { heading: string; items: { page: string; name: string; text: string }[] };
   nearby: { heading: string; items: string[] };
-  note: { heading: string; text: string };
+  note?: { heading: string; text: string };
   faq: { heading: string; items: FaqItem[] };
   button: string;
 }

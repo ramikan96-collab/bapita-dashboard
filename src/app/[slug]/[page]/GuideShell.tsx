@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Business, Service } from "@/types";
 import type { CopyLang, GuideCopy } from "@/lib/brand-copy";
@@ -9,6 +10,7 @@ import { translations } from "../translations";
 import { LangToggle } from "../_shared/LangToggle";
 import { ThemeFooter } from "../_shared/ThemeFooter";
 import { FontLoader } from "../_shared/FontLoader";
+import { LineIcon } from "../_shared/LineIcon";
 import { resolveFont } from "../_shared/fonts";
 import { useExternalCta } from "../_shared/useExternalCta";
 import { pagePalette, themeKey } from "../_shared/pageTheme";
@@ -23,7 +25,7 @@ interface Props {
   langHrefs: Record<CopyLang, string>;
 }
 
-/** A reading page in the same look as the unit pages (PageShell), text only. */
+/** A reading page in the same look as the unit pages (PageShell). */
 export function GuideShell({ business, services, guide, lang, homeHref, langHrefs }: Props) {
   const [overlayOpen, setOverlayOpen] = useState(false);
 
@@ -56,10 +58,29 @@ export function GuideShell({ business, services, guide, lang, homeHref, langHref
             {guide.h1}
           </h1>
           <p style={text}>{guide.intro}</p>
+          {guide.image && (
+            // Portrait photo: shown whole, narrower than the column so it does not fill a desktop screen.
+            <Image
+              src={guide.image.src}
+              alt={guide.image.alt}
+              width={guide.image.width}
+              height={guide.image.height}
+              sizes="(max-width: 520px) 100vw, 480px"
+              loading="eager"
+              style={{ display: "block", width: "100%", maxWidth: 480, height: "auto", margin: "24px auto 0", borderRadius: P.radius }}
+            />
+          )}
         </div>
 
         <section>
-          <h2 style={h2}>{guide.features.heading}</h2>
+          <h2 style={{ ...h2, display: "flex", alignItems: "center", gap: 10 }}>
+            {guide.features.icon && (
+              <span style={{ color: accent }}>
+                <LineIcon name={guide.features.icon} size={24} />
+              </span>
+            )}
+            {guide.features.heading}
+          </h2>
           <ul style={list}>
             {guide.features.items.map((item) => <li key={item}>{item}</li>)}
           </ul>
@@ -86,10 +107,12 @@ export function GuideShell({ business, services, guide, lang, homeHref, langHref
           </ul>
         </section>
 
-        <section>
-          <h2 style={h2}>{guide.note.heading}</h2>
-          <p style={text}>{guide.note.text}</p>
-        </section>
+        {guide.note && (
+          <section>
+            <h2 style={h2}>{guide.note.heading}</h2>
+            <p style={text}>{guide.note.text}</p>
+          </section>
+        )}
 
         <section>
           <h2 style={h2}>{guide.faq.heading}</h2>
