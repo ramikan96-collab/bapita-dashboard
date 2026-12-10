@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { unavailableRanges, unavailableNights, type StayBookingRow } from "@/lib/stay";
+import { channelBlocks } from "@/lib/channel-calendar";
 
 /**
  * Unbookable nights for one unit of a stay business.
@@ -62,7 +63,11 @@ export async function GET(req: NextRequest) {
     .not("check_out", "is", null)
     .gte("check_out", today) as { data: StayBookingRow[] | null };
 
-  const ranges = unavailableRanges(rows ?? [], business.blocked_dates as string[] | null, unitId);
+  // Plus nights taken on Airbnb / Booking (empty for units with no channel feed).
+  const ranges = [
+    ...unavailableRanges(rows ?? [], business.blocked_dates as string[] | null, unitId),
+    ...(await channelBlocks(unitId)).ranges,
+  ];
 
   return NextResponse.json(
     {
