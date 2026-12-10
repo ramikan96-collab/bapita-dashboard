@@ -4,6 +4,7 @@ import { bookingsForStaff } from "@/lib/availability";
 import type { BusinessHours } from "@/types";
 import { pushBookingCreated } from "@/lib/google-calendar";
 import { ALERT_SLUG, sendStayAlert } from "@/lib/telegram-bookings";
+import { channelBlocks } from "@/lib/channel-calendar";
 import { resolvePayment, NO_PAYMENT } from "@/lib/payments";
 import { withoutExpiredHolds, releaseExpiredHolds } from "@/lib/payment-holds";
 import { loadBusinessPaymentsConfig } from "@/lib/payments-server";
@@ -587,7 +588,12 @@ async function handleStayRequest(args: StayArgs) {
     end: checkOut,
     guests: guestCount,
     unit,
-    unavailable: unavailableRanges(rows ?? [], business.blocked_dates, serviceId),
+    // Nights taken on Airbnb / Booking too. If that calendar is unreadable the
+    // request still goes through: it holds nothing, and Approve re-checks.
+    unavailable: [
+      ...unavailableRanges(rows ?? [], business.blocked_dates, serviceId),
+      ...(await channelBlocks(serviceId)).ranges,
+    ],
   });
   if (invalid) return fail(invalid, invalid === "unavailable" ? 409 : 400);
 

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { rangesOverlap, unavailableRanges } from "@/lib/stay";
 import { ALERT_SLUG, telegram, telegramConfig } from "@/lib/telegram-bookings";
+import { channelBlocks } from "@/lib/channel-calendar";
 
 // Webhook of the booking alert bot: the Approve / Decline taps. "public" only in
 // that there is no login session; two checks stand in for one: the secret
@@ -104,10 +105,20 @@ export async function POST(req: NextRequest) {
       await toast("Could not check the dates. Try again.");
       return done();
     }
+    // Airbnb / Booking nights: approving blind could double book, so an
+    // unreadable channel calendar stops the approve.
+    const channels = await channelBlocks(booking.service_id);
+    if (!channels.ok) {
+      await toast("Not approved: could not read the Airbnb / Booking calendar. Try again in a few minutes.");
+      return done();
+    }
     const wanted = { start: booking.appointment_date, end: booking.check_out };
-    const taken = unavailableRanges(rows ?? [], business.blocked_dates, booking.service_id);
+    const taken = [
+      ...unavailableRanges(rows ?? [], business.blocked_dates, booking.service_id),
+      ...channels.ranges,
+    ];
     if (taken.some((range) => rangesOverlap(wanted, range))) {
-      await toast("Not approved: those dates are already taken. Decline it or free the dates first.");
+      await toast("Not approved: those dates are already taken (here, on Airbnb or on Booking). Decline it or free the dates first.");
       return done();
     }
   }
