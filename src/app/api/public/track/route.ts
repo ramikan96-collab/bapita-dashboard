@@ -11,11 +11,13 @@ const EVENTS = new Set([
   "step_reached",
   "no_slots",
   "booking_completed",
+  // A tap on Send with something missing; meta.field says what, never a value.
+  "send_blocked",
   // External-CTA businesses have no funnel to complete: the click IS the conversion.
   "cta_click",
 ]);
 
-const STEPS = new Set(["service", "staff", "date", "time", "contact"]);
+const STEPS = new Set(["service", "staff", "date", "time", "contact", "unit", "dates", "guests"]);
 const SOURCES = new Set(["instagram", "google", "whatsapp", "facebook", "tiktok", "direct", "other"]);
 const DEVICES = new Set(["mobile", "tablet", "desktop"]);
 

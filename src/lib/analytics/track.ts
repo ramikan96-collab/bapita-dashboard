@@ -11,6 +11,7 @@ export type TrackEvent =
   | "step_reached"
   | "no_slots"
   | "booking_completed"
+  | "send_blocked"
   // External-CTA businesses have no funnel to complete: the click IS the conversion.
   | "cta_click";
 

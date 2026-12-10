@@ -91,6 +91,9 @@ export function StayOverlay({
 
   const trackCtx = { businessId: business.id, slug: business.slug, status: business.status, lang };
 
+  const [missing, setMissing] = useState<"name" | "phone" | "terms" | null>(null);
+  const [showNotes, setShowNotes] = useState(false);
+
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = ""; };
@@ -200,12 +203,26 @@ export function StayOverlay({
     setStep("guests");
   }
 
-  const canSubmit =
-    !!unit && !!checkIn && !!checkOut && nights >= minNights &&
-    name.trim().length > 1 && phone.trim().length > 5 && agree && !submitting;
+  const nameOk = name.trim().length > 1;
+  // Same 7 to 15 digits the booking API accepts, so +44 and +1 numbers pass.
+  const phoneOk = /^\d{7,15}$/.test(phone.replace(/[\s\-+().]/g, ""));
+
+  /** The button is always live: a tap with something missing goes there and says why. */
+  function block(field: "name" | "phone" | "terms") {
+    setMissing(field);
+    setError("");
+    track("send_blocked", trackCtx, { meta: { field } });
+    const el = document.getElementById(`${fid}-${field}`);
+    el?.scrollIntoView({ block: "center", behavior: "smooth" });
+    el?.focus({ preventScroll: true });
+  }
 
   async function submit() {
-    if (!canSubmit || !unit) return;
+    if (!unit || !checkIn || !checkOut || nights < minNights || submitting) return;
+    if (!nameOk) return block("name");
+    if (!phoneOk) return block("phone");
+    if (!agree) return block("terms");
+    setMissing(null);
     setSubmitting(true);
     setError("");
     try {
@@ -242,6 +259,12 @@ export function StayOverlay({
     }
   }
 
+  const waNumber = business.whatsapp_number?.replace(/\D/g, "") ?? "";
+  const missingText =
+    missing === "terms" ? (agree ? "" : t.stay.missingTerms)
+    : (missing === "name" && !nameOk) || (missing === "phone" && !phoneOk) ? t.stay.missingContact
+    : "";
+
   const fmtDate = (d: string) =>
     new Date(d + "T12:00:00").toLocaleDateString(dateLocale, { weekday: "short", month: "short", day: "numeric" });
 
@@ -250,7 +273,12 @@ export function StayOverlay({
   const input: React.CSSProperties = {
     width: "100%", padding: "12px 14px", borderRadius: 10,
     border: `1.5px solid ${borderClr}`, background: cardBg, color: darkColor,
-    fontSize: 15, fontFamily: "inherit", outline: "none",
+    // Under 16px iOS Safari zooms the page when a field is focused.
+    fontSize: 16, fontFamily: "inherit", outline: "none",
+  };
+  const textLink: React.CSSProperties = {
+    alignSelf: "flex-start", background: "none", border: "none", padding: "4px 0", cursor: "pointer",
+    color: darkColor, opacity: 0.8, fontSize: 14, fontFamily: "inherit", textDecoration: "underline",
   };
   const primaryBtn = (enabled: boolean): React.CSSProperties => ({
     width: "100%", padding: "16px", borderRadius: 12, border: "none",
@@ -536,53 +564,44 @@ export function StayOverlay({
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <div>
                   <label htmlFor={`${fid}-name`} style={fieldLabel}>{t.steps.contact.name}</label>
-                  <input id={`${fid}-name`} style={input} value={name} onChange={(e) => setName(e.target.value)} placeholder={t.steps.contact.namePlaceholder} autoComplete="name" />
+                  <input id={`${fid}-name`} style={missing === "name" && !nameOk ? { ...input, borderColor: "#EF4444" } : input} aria-invalid={missing === "name" && !nameOk} value={name} onChange={(e) => setName(e.target.value)} placeholder={t.steps.contact.namePlaceholder} autoComplete="name" />
                 </div>
                 <div>
-                  <label htmlFor={`${fid}-phone`} style={fieldLabel}>{t.steps.contact.phone}</label>
-                  <input id={`${fid}-phone`} style={input} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t.steps.contact.phonePlaceholder} inputMode="tel" autoComplete="tel" />
+                  <label htmlFor={`${fid}-phone`} style={fieldLabel}>{t.stay.phoneLabel}</label>
+                  <input id={`${fid}-phone`} style={missing === "phone" && !phoneOk ? { ...input, borderColor: "#EF4444" } : input} aria-invalid={missing === "phone" && !phoneOk} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t.stay.phonePlaceholder} inputMode="tel" autoComplete="tel" />
                 </div>
                 <div>
                   <label htmlFor={`${fid}-email`} style={fieldLabel}>{t.steps.contact.email}</label>
                   <input id={`${fid}-email`} style={input} value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.steps.contact.emailPlaceholder} inputMode="email" autoComplete="email" />
                 </div>
-                <div>
-                  <label htmlFor={`${fid}-notes`} style={fieldLabel}>{lang === "he" ? "הערות (רשות)" : "Notes (optional)"}</label>
-                  <textarea
-                    id={`${fid}-notes`}
-                    style={{ ...input, minHeight: 68, resize: "vertical" }}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder={lang === "he" ? "שעת הגעה, בקשות מיוחדות…" : "Arrival time, special requests…"}
-                  />
-                </div>
+                {showNotes || notes ? (
+                  <div>
+                    <label htmlFor={`${fid}-notes`} style={fieldLabel}>{lang === "he" ? "הערות (רשות)" : "Notes (optional)"}</label>
+                    <textarea
+                      id={`${fid}-notes`}
+                      style={{ ...input, minHeight: 68, resize: "vertical" }}
+                      value={notes}
+                      autoFocus
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder={lang === "he" ? "שעת הגעה, בקשות מיוחדות…" : "Arrival time, special requests…"}
+                    />
+                  </div>
+                ) : (
+                  <button type="button" onClick={() => setShowNotes(true)} style={textLink}>
+                    {t.stay.addNote}
+                  </button>
+                )}
               </div>
 
-              <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 13, lineHeight: 1.5, color: darkColor, cursor: "pointer" }}>
-                <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 18, height: 18, marginTop: 1, flexShrink: 0, accentColor }} />
-                <span>
-                  {lang === "he" ? "קראתי ואני מאשר/ת את " : "I have read and accept the "}
-                  <a href={`/${business.slug}/legal/terms?lang=${lang}`} target="_blank" rel="noopener noreferrer" style={{ color: darkColor, textDecoration: "underline" }}>
-                    {lang === "he" ? "תנאי ההזמנה ומדיניות הביטולים" : "booking terms and cancellation policy"}
+              <div style={{ textAlign: "center", fontSize: 13, display: "flex", flexDirection: "column", gap: 10 }}>
+                {waNumber && (
+                  <a href={`https://wa.me/${waNumber}`} data-placement="booking_form" target="_blank" rel="noopener noreferrer" style={{ color: darkColor, textDecoration: "underline" }}>
+                    {t.stay.askWhatsapp}
                   </a>
-                  {lang === "he" ? ", ואני בן/בת 18 ומעלה." : ", and I am 18 or older."}
-                </span>
-              </label>
-
-              {error && <div role="alert" style={{ fontSize: 13, color: "#EF4444", fontWeight: 600 }}>{error}</div>}
-
-              <div>
-                <button onClick={submit} disabled={!canSubmit} style={primaryBtn(canSubmit)}>
-                  {submitting ? t.stay.requesting : t.stay.request}
-                </button>
-                <p style={{ marginTop: 10, fontSize: 12, lineHeight: 1.5, color: darkColor, opacity: 0.65, textAlign: "center" }}>
-                  {t.stay.notice}
-                </p>
-                <p style={{ marginTop: 4, fontSize: 12, textAlign: "center" }}>
-                  <a href={`/${business.slug}/legal/privacy?lang=${lang}`} target="_blank" rel="noopener noreferrer" style={{ color: darkColor, opacity: 0.8, textDecoration: "underline" }}>
-                    {t.stay.howWeUse}
-                  </a>
-                </p>
+                )}
+                <a href={`/${business.slug}/legal/privacy?lang=${lang}`} target="_blank" rel="noopener noreferrer" style={{ color: darkColor, opacity: 0.8, fontSize: 12, textDecoration: "underline" }}>
+                  {t.stay.howWeUse}
+                </a>
               </div>
             </div>
           )}
@@ -610,6 +629,31 @@ export function StayOverlay({
             </div>
           )}
         </div>
+        {step === "contact" && checkIn && checkOut && (
+          <div style={{ flexShrink: 0, borderTop: `1px solid ${dividerClr}`, padding: "10px 20px calc(10px + env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: 8 }}>
+            <Row k={t.stay.total} v={`₪${total}`} darkColor={darkColor} bold />
+            <label style={{
+              display: "flex", alignItems: "flex-start", gap: 10, fontSize: 13, lineHeight: 1.45, color: darkColor, cursor: "pointer",
+              ...(missing === "terms" && !agree ? { outline: "2px solid #EF4444", outlineOffset: 4, borderRadius: 6 } : {}),
+            }}>
+              <input id={`${fid}-terms`} type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 20, height: 20, marginTop: 1, flexShrink: 0, accentColor }} />
+              <span>
+                {lang === "he" ? "קראתי ואני מאשר/ת את " : "I have read and accept the "}
+                <a href={`/${business.slug}/legal/terms?lang=${lang}`} target="_blank" rel="noopener noreferrer" style={{ color: darkColor, textDecoration: "underline" }}>
+                  {lang === "he" ? "תנאי ההזמנה ומדיניות הביטולים" : "booking terms and cancellation policy"}
+                </a>
+                {lang === "he" ? ", ואני בן/בת 18 ומעלה." : ", and I am 18 or older."}
+              </span>
+            </label>
+            {(missingText || error) && <div role="alert" style={{ fontSize: 13, color: "#EF4444", fontWeight: 600 }}>{missingText || error}</div>}
+            <button onClick={submit} aria-busy={submitting} style={{ ...primaryBtn(true), padding: 14 }}>
+              {submitting ? t.stay.requesting : t.stay.request}
+            </button>
+            <p style={{ margin: 0, fontSize: 12, lineHeight: 1.4, color: darkColor, opacity: 0.65, textAlign: "center" }}>
+              {t.stay.noPayment}
+            </p>
+          </div>
+        )}
       </div>
     </>
   );

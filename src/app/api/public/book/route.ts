@@ -3,6 +3,7 @@ import { createServiceClient } from "@/lib/supabase/service";
 import { bookingsForStaff } from "@/lib/availability";
 import type { BusinessHours } from "@/types";
 import { pushBookingCreated } from "@/lib/google-calendar";
+import { ALERT_SLUG, sendStayAlert } from "@/lib/telegram-bookings";
 import { resolvePayment, NO_PAYMENT } from "@/lib/payments";
 import { withoutExpiredHolds, releaseExpiredHolds } from "@/lib/payment-holds";
 import { loadBusinessPaymentsConfig } from "@/lib/payments-server";
@@ -157,7 +158,7 @@ export async function POST(req: NextRequest) {
   // every existing bookings list unchanged.
   const { data: bizType } = await supabase
     .from("businesses")
-    .select("business_type, blocked_dates, name, notification_email")
+    .select("business_type, blocked_dates, name, notification_email, slug")
     .eq("id", businessId)
     .single();
 
@@ -504,6 +505,7 @@ export async function POST(req: NextRequest) {
 type ServiceClient = ReturnType<typeof createServiceClient>;
 
 interface StayBiz {
+  slug?: string | null;
   name: string | null;
   blocked_dates: string[] | null;
   notification_email: string | null;
@@ -626,12 +628,12 @@ async function handleStayRequest(args: StayArgs) {
   // Columns come from docs/migrations/2026-11-11-terms-acceptance.sql; until that
   // runs, PostgREST rejects unknown columns (PGRST204), so retry without them
   // rather than lose the request.
-  let { error: insertError } = await supabase.from("bookings").insert({
+  let { data: inserted, error: insertError } = await supabase.from("bookings").insert({
     ...stayRow, terms_accepted_at: new Date().toISOString(), terms_version: STAY_TERMS_VERSION,
-  });
+  }).select("id").single();
   if (insertError?.code === "PGRST204") {
     console.error("terms_accepted_at missing — run docs/migrations/2026-11-11-terms-acceptance.sql");
-    ({ error: insertError } = await supabase.from("bookings").insert(stayRow));
+    ({ data: inserted, error: insertError } = await supabase.from("bookings").insert(stayRow).select("id").single());
   }
 
   if (insertError) {
@@ -641,6 +643,23 @@ async function handleStayRequest(args: StayArgs) {
 
   const bizName = business.name ?? "";
   const unitName = (unit.name as string | null) ?? "";
+
+  // Its own `after()`: the alert must not wait for, or die with, the emails.
+  if (business.slug === ALERT_SLUG && inserted?.id) {
+    const bookingId = inserted.id as string;
+    after(() => sendStayAlert({
+      bookingId,
+      unit: unitName,
+      checkIn,
+      checkOut: checkOut as string,
+      nights,
+      guests: guestCount,
+      total,
+      name: customerName,
+      phone: customerPhone,
+      notes: stayRow.notes,
+    }));
+  }
 
   after(async () => {
     const { data: bizData } = await supabase
@@ -680,7 +699,7 @@ async function handleStayRequest(args: StayArgs) {
                 ["סה״כ", `₪${total}`],
               ])}
             </div>
-            <p style="color:#888;font-size:13px;">אשרו או דחו את הבקשה בלוח הבקרה.</p>
+            <p style="color:#888;font-size:13px;"><a href="https://book.bapita.com/calendar">אשרו או דחו את הבקשה בלוח הבקרה</a>.</p>
           </div>
         `,
       });
