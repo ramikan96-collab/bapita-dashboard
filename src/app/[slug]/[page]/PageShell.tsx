@@ -74,8 +74,9 @@ export function PageShell({ business, page, service, services, photos, siblings,
   const title = (isRtl && (page.title_he?.trim() || unit?.name_he?.trim())) || page.title;
   // A brand copy pack's intro wins; the page language is the URL's, so `lang`
   // never changes in place there.
+  const unitCopy = copy?.units[page.slug]?.[lang];
   const body  =
-    copy?.units[page.slug]?.[lang]?.intro ||
+    (unitCopy && [unitCopy.intro, unitCopy.more].filter(Boolean).join("\n\n")) ||
     (isRtl && (c.body_he?.trim() || unit?.description_he?.trim())) ||
     c.body || unit?.description || null;
   const altFor = (src: string) => photoAlt(copy, src, lang) ?? title;
@@ -244,7 +245,7 @@ export function PageShell({ business, page, service, services, photos, siblings,
             {t.page.back(displayName)}
           </Link>
           <h1 style={{ fontFamily: headingFont, fontSize: 34, fontWeight: 800, color: P.text, letterSpacing: "-0.02em", margin: "14px 0 0" }}>
-            {title}
+            {unitCopy?.h1 || title}
           </h1>
           {service && !stay && service.price > 0 && (
             <div style={{ marginTop: 8, color: accent, fontWeight: 700, fontSize: 18 }}>₪{service.price}</div>

@@ -74,6 +74,10 @@ export interface UnitCopy {
   title: string;
   description: string;
   intro: string;
+  /** Page heading, when it should say more than the unit's name. */
+  h1?: string;
+  /** A second paragraph under the intro. */
+  more?: string;
 }
 
 /** Line icons a showcase highlight can carry (see _shared/LineIcon). */
